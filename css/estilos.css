@@ -1,0 +1,13 @@
+/* Estilos personalizados (Bootstrap se carga desde vendor/) */
+.hero{background:linear-gradient(135deg,#0b2a6f,#1d4ed8)}
+section[id]{scroll-margin-top:64px}
+.zoom{cursor:zoom-in}
+.code{background:#0f172a;color:#e2e8f0;padding:1rem;border-radius:.5rem;font-size:.8rem;max-height:420px;overflow:auto}
+.led{display:inline-block;width:22px;height:22px;border-radius:50%;background:#555;border:2px solid #999;vertical-align:middle;margin-right:.4rem}
+.led.on-red{background:#ef4444;box-shadow:0 0 10px #ef4444}.led.on-green{background:#22c55e;box-shadow:0 0 10px #22c55e}
+.led.on-yellow{background:#facc15;box-shadow:0 0 10px #facc15}
+.lcd{background:#9ab31f;color:#1f2a0a;font-family:monospace;padding:.5rem 1rem;border-radius:.3rem;display:inline-block;min-width:220px;line-height:1.5}
+
+.nav-pills .nav-link{border:1px solid var(--bs-border-color)}
+.nav-pills .nav-link.active{border-color:transparent}
+audio{min-height:40px}

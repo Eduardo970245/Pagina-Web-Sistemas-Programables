@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistemas Programables · Sensores, actuadores, microcontroladores e interfaces</title>
+<link href="vendor/bootstrap.min.css" rel="stylesheet"><link href="css/estilos.css" rel="stylesheet"></head>
+<body>
+<!-- Barra de navegación -->
+<nav class="navbar navbar-expand-lg sticky-top bg-body-tertiary border-bottom"><div class="container"><a class="navbar-brand fw-semibold" href="#inicio">Sistemas Programables</a><button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav" aria-label="Menú"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="nav"><ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="#conceptos">Conceptos</a></li><li class="nav-item"><a class="nav-link" href="#sensores">Sensores</a></li><li class="nav-item"><a class="nav-link" href="#actuadores">Actuadores</a></li><li class="nav-item"><a class="nav-link" href="#microcontroladores">Microcontroladores</a></li><li class="nav-item"><a class="nav-link" href="#interfaces">Interfaces</a></li><li class="nav-item"><a class="nav-link" href="#practicas">Prácticas PDF</a></li><li class="nav-item"><a class="nav-link" href="#infografia">Infografías</a></li><li class="nav-item"><a class="nav-link" href="#simulaciones">Galería</a></li><li class="nav-item"><a class="nav-link" href="#conclusion">Conclusión</a></li></ul><button class="btn btn-sm btn-outline-secondary" id="tema" type="button">Modo oscuro</button></div></div></nav>
+<header id="inicio" class="hero text-white"><div class="container py-5"><h1 class="display-5 fw-bold">Sistemas Programables</h1><p class="lead col-lg-9">Sensores, actuadores, microcontroladores e interfaces: 15 prácticas con simulaciones, código, videos, audios e infografías, presentadas con Bootstrap y ventanas modales.</p><p class="small mb-4">Alumno: [Nombre del alumno] · Grupo: [Grupo] · Docente: [Nombre del docente]</p><a class="btn btn-light me-2" href="#sensores">Explorar</a><a class="btn btn-outline-light" href="#practicas">Ver PDFs de las prácticas</a></div></header>
+<main>
+<section id="conceptos" class="container py-5"><h2>Conceptos básicos</h2><div class="row g-3"><div class="col-md-6 col-lg-3"><div class="card h-100"><div class="card-body"><h3 class="h6">Sistema programable</h3><p class="mb-0 small">Combina componentes electrónicos con un programa que decide cómo responder a las señales del entorno: entradas (sensores), procesamiento (microcontrolador) y salidas (LED, LCD, buzzer).</p></div></div></div><div class="col-md-6 col-lg-3"><div class="card h-100"><div class="card-body"><h3 class="h6">Arduino UNO y ADC</h3><p class="mb-0 small">Placa con microcontrolador. Su convertidor analógico-digital de 10 bits transforma 0–5 V en números de 0 a 1023.</p></div></div></div><div class="col-md-6 col-lg-3"><div class="card h-100"><div class="card-body"><h3 class="h6">Analógico vs. digital</h3><p class="mb-0 small">Un sensor analógico (LM35, LDR) entrega un voltaje variable; uno digital (DHT11, PIR) entrega datos o niveles HIGH/LOW.</p></div></div></div><div class="col-md-6 col-lg-3"><div class="card h-100"><div class="card-body"><h3 class="h6">Sensores de presión (concepto)</h3><p class="mb-0 small">Convierten una presión en una señal eléctrica, normalmente con un elemento piezorresistivo. Se expresan en Pa, kPa o hPa. No se usaron en las prácticas, por eso no tienen simulación.</p></div></div></div></div></section>
+<!-- Ejes principales -->
+<section id="sensores" class="bg-body py-5"><div class="container"><h2>Sensores</h2><p>Dispositivos que convierten una magnitud física (luz, temperatura, distancia, humedad, movimiento, posición) en una señal eléctrica.</p><ul class="nav nav-pills mb-3 flex-wrap gap-1" role="tablist"><li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#sensores-tipos" type="button" role="tab">Tipos</button></li><li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#sensores-videos" type="button" role="tab">Videos</button></li><li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#sensores-practicas" type="button" role="tab">Prácticas (PDFs)</button></li><li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#sensores-audio" type="button" role="tab">Audio</button></li><li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#sensores-apps" type="button" role="tab">Aplicaciones</button></li></ul><div class="tab-content"><div class="tab-pane fade show active" id="sensores-tipos" role="tabpanel"><div class="row g-3"><div class="col-md-6 col-lg-4"><div class="card h-100 shadow-sm"><div class="card-body d-flex flex-column"><span class="badge text-bg-primary align-self-start mb-2">Posición (analógico)</span><h3 class="h5">Potenciómetro</h3><p class="text-body-secondary flex-grow-1">Resistencia variable de tres terminales que funciona como divisor de voltaje: al girar el eje cambia el voltaje en la terminal central.</p><button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#m-pot">Ver información y simulación</button></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100 shadow-sm"><div class="card-body d-flex flex-column"><span class="badge text-bg-primary align-self-start mb-2">Temperatura (analógico)</span><h3 class="h5">LM35</h3><p class="text-body-secondary flex-grow-1">Sensor de temperatura de precisión con salida lineal proporcional a los grados Celsius, sin calibración externa.</p><button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#m-lm35">Ver información y simulación</button></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100 shadow-sm"><div class="card-body d-flex flex-column"><span class="badge text-bg-primary align-self-start mb-2">Temperatura y humedad (digital)</span><h3 class="h5">DHT11</h3><p class="text-body-secondary flex-grow-1">Sensor digital que integra un elemento para temperatura y otro para humedad relativa y envía los datos por un solo hilo.</p><button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#m-dht">Ver información y simulación</button></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100 shadow-sm"><div class="card-body d-flex flex-column"><span class="badge text-bg-primary align-self-start mb-2">Óptico (analógico)</span><h3 class="h5">LDR</h3><p class="text-body-secondary flex-grow-1">Fotorresistencia: su resistencia disminuye cuando aumenta la luz que recibe.</p><button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#m-ldr">Ver información y simulación</button></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100 shadow-sm"><div class="card-body d-flex flex-column"><span class="badge text-bg-primary align-self-start mb-2">Óptico infrarrojo (digital)</span><h3 class="h5">PIR</h3><p class="text-body-secondary flex-grow-1">Sensor infrarrojo pasivo que detecta cambios en la radiación infrarroja de cuerpos cálidos en movimiento.</p><button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#m-pir">Ver información y simulación</button></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100 shadow-sm"><div class="card-body d-flex flex-column"><span class="badge text-bg-primary align-self-start mb-2">Distancia (ultrasónico)</span><h3 class="h5">HC-SR04</h3><p class="text-body-secondary flex-grow-1">Sensor que mide distancia emitiendo pulsos de ultrasonido de 40 kHz y midiendo el tiempo que tarda el eco en regresar.</p><button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#m-hc">Ver información y simulación</button></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100 shadow-sm"><div class="card-body d-flex flex-column"><span class="badge text-bg-primary align-self-start mb-2">Humedad de suelo (analógico)</span><h3 class="h5">Sensor de humedad de suelo</h3><p class="text-body-secondary flex-grow-1">Sensor de dos sondas que mide el nivel de humedad del suelo y entrega una señal analógica.</p><button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#m-soil">Ver información</button></div></div></div></div></div><div class="tab-pane fade" id="sensores-videos" role="tabpanel"><div class="row g-3"><div class="col-md-6"><div class="card h-100"><div class="card-body"><span class="badge text-bg-danger mb-2">Video 1</span><h3 class="h6">ADC lo básico y TIPOS de conversor analógico a digital</h3><button class="btn btn-danger btn-sm" data-video="1">Ver video 1</button></div></div></div></div></div><div class="tab-pane fade" id="sensores-practicas" role="tabpanel"><div class="row g-3"><div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body d-flex flex-column"><span class="badge text-bg-secondary align-self-start mb-2">Primer parcial</span><h3 class="h6">Práctica 6: Lectura de un potenciómetro y visualización en LCD con Arduino</h3><p class="small text-body-secondary flex-grow-1">analogRead(), map() y LCD 16×2 con LiquidCrystal.</p><a class="btn btn-outline-primary btn-sm" href="Practica%206.pdf" target="_blank" rel="noopener">Abrir PDF</a></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body d-flex flex-column"><span class="badge text-bg-secondary align-self-start mb-2">Primer parcial</span><h3 class="h6">Práctica 7: Medición de temperatura con Arduino y LM35</h3><p class="small text-body-secondary flex-grow-1">Sensor lineal de 10 mV/°C leído con el ADC y mostrado en LCD.</p><a class="btn btn-outline-primary btn-sm" href="Practica%207.pdf" target="_blank" rel="noopener">Abrir PDF</a></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body d-flex flex-column"><span class="badge text-bg-secondary align-self-start mb-2">Primer parcial</span><h3 class="h6">Práctica 8: Medición de temperatura y humedad con DHT11, Arduino UNO y LCD 16×2</h3><p class="small text-body-secondary flex-grow-1">Sensor digital de un hilo, validación con isnan() y mensajes en LCD.</p><a class="btn btn-outline-primary btn-sm" href="Practica%208.pdf" target="_blank" rel="noopener">Abrir PDF</a></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body d-flex flex-column"><span class="badge text-bg-secondary align-self-start mb-2">Primer parcial</span><h3 class="h6">Práctica 9: Control automático de un LED mediante un sensor LDR y Arduino</h3><p class="small text-body-secondary flex-grow-1">Divisor de voltaje con LDR y umbral de luz.</p><a class="btn btn-outline-primary btn-sm" href="Practica%209.pdf" target="_blank" rel="noopener">Abrir PDF</a></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body d-flex flex-column"><span class="badge text-bg-secondary align-self-start mb-2">Primer parcial</span><h3 class="h6">Práctica 10: Detector de movimiento con sensor PIR y Arduino UNO</h3><p class="small text-body-secondary flex-grow-1">Entrada digital del PIR que activa LEDs y buzzer.</p><a class="btn btn-outline-primary btn-sm" href="Practica%2010.pdf" target="_blank" rel="noopener">Abrir PDF</a></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body d-flex flex-column"><span class="badge text-bg-secondary align-self-start mb-2">Segundo parcial</span><h3 class="h6">Práctica 11: Servomotor y sensor ultrasónico</h3><p class="small text-body-secondary flex-grow-1">Arduino Uno con HC-SR04, LDR y servomotor: apertura, alerta o reposo según distancia e iluminación.</p><a class="btn btn-outline-primary btn-sm" href="Practica%2011.pdf" target="_blank" rel="noopener">Abrir PDF</a></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body d-flex flex-column"><span class="badge text-bg-secondary align-self-start mb-2">Segundo parcial</span><h3 class="h6">Práctica 12: Control y monitoreo con sensor de humedad de suelo y servomotor</h3><p class="small text-body-secondary flex-grow-1">Lectura analógica de humedad y potenciómetro; servomotor con map(), LED con PWM y umbral.</p><a class="btn btn-outline-primary btn-sm" href="Practica%2012.pdf" target="_blank" rel="noopener">Abrir PDF</a></div></div></div></div></div><div class="tab-pane fade" id="sensores-audio" role="tabpanel"><div class="row g-3"><div class="col-md-6"><div class="card h-100"><div class="card-body"><span class="badge text-bg-info mb-2">Audio 2</span><h3 class="h6">La automatización explicada fácil: Sensor, PLC y actuador</h3><audio controls preload="metadata" class="w-100" src="audios/2.mp3">Tu navegador no admite audio. Archivo esperado: audios/2.mp3</audio></div></div></div></div></div><div class="tab-pane fade" id="sensores-apps" role="tabpanel"><ul class="list-unstyled"><li><strong>Potenciómetro:</strong> Controles de volumen, brillo y velocidad.</li><li><strong>LM35:</strong> Termómetros, control de ventiladores, monitoreo de equipos.</li><li><strong>DHT11:</strong> Estaciones meteorológicas, invernaderos, climatización.</li><li><strong>LDR:</strong> Alumbrado automático, cortinas inteligentes, medidores de luz.</li><li><strong>PIR:</strong> Alarmas, iluminación por presencia, conteo de personas.</li><li><strong>HC-SR04:</strong> Sensores de estacionamiento, barreras automáticas, medición de nivel de líquidos.</li><li><strong>Sensor de humedad de suelo:</strong> Riego automático, invernaderos, jardinería inteligente.</li></ul></div></div></div></section><section id="actuadores" class="bg-body-tertiary py-5"><div class="container"><h2>Actuadores</h2><p>Dispositivos que convierten una señal de control en una acción: luz, sonido o movimiento.</p><ul class="nav nav-pills mb-3 flex-wrap gap-1" role="tablist"><li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#actuadores-tipos" type="button" role="tab">Tipos</button></li><li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#actuadores-videos" type="button" role="tab">Videos</button></li><li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#actuadores-practicas" type="button" role="tab">Prácticas (PDFs)</button></li><li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#actuadores-audio" type="button" role="tab">Audio</button></li><li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#actuadores-apps" type="button" role="tab">Aplicaciones</button></li></ul><div class="tab-content"><div class="tab-pane fade show active" id="actuadores-tipos" role="tabpanel"><div class="row g-3"><div class="col-md-6 col-lg-4"><div class="card h-100 shadow-sm"><div class="card-body d-flex flex-column"><span class="badge text-bg-primary align-self-start mb-2">Interfaz de potencia</span><h3 class="h5">Relé electromecánico</h3><p class="text-body-secondary flex-grow-1">Interruptor accionado eléctricamente: una bobina de 5 V mueve un contacto (COM–NO o COM–NC) y aísla el circuito de control del de salida.</p><button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#m-rele">Ver información</button></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100 shadow-sm"><div class="card-body d-flex flex-column"><span class="badge text-bg-primary align-self-start mb-2">Sonoro</span><h3 class="h5">Buzzer</h3><p class="text-body-secondary flex-grow-1">Transductor que convierte una señal eléctrica en sonido.</p><button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#m-buzzer">Ver información</button></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100 shadow-sm"><div class="card-body d-flex flex-column"><span class="badge text-bg-primary align-self-start mb-2">Movimiento (DC)</span><h3 class="h5">Motor de corriente directa</h3><p class="text-body-secondary flex-grow-1">Convierte energía eléctrica en giro. Consume más corriente que un LED, por eso se conecta mediante un relé.</p><button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#m-motor">Ver información</button></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100 shadow-sm"><div class="card-body d-flex flex-column"><span class="badge text-bg-primary align-self-start mb-2">Posición (PWM)</span><h3 class="h5">Servomotor</h3><p class="text-body-secondary flex-grow-1">Actuador que gira a un ángulo (0° a 180°) según el ancho de un pulso PWM de 50 Hz.</p><button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#m-servo">Ver información y simulación</button></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100 shadow-sm"><div class="card-body d-flex flex-column"><span class="badge text-bg-primary align-self-start mb-2">Indicador luminoso</span><h3 class="h5">LED y secuenciador NE555 + CD4017</h3><p class="text-body-secondary flex-grow-1">El LED emite luz con corriente directa y necesita una resistencia limitadora de 220 Ω. Con el temporizador NE555 y el contador CD4017 forma un secuenciador de luces.</p><button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#m-led">Ver información</button></div></div></div></div></div><div class="tab-pane fade" id="actuadores-videos" role="tabpanel"><div class="row g-3"><div class="col-md-6"><div class="card h-100"><div class="card-body"><span class="badge text-bg-danger mb-2">Video 2</span><h3 class="h6">¿Qué es PWM y por qué es tan útil en Arduino?</h3><button class="btn btn-danger btn-sm" data-video="2">Ver video 2</button></div></div></div></div></div><div class="tab-pane fade" id="actuadores-practicas" role="tabpanel"><div class="row g-3"><div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body d-flex flex-column"><span class="badge text-bg-secondary align-self-start mb-2">Primer parcial</span><h3 class="h6">Práctica 1: Circuito básico con LED, resistencia e interruptor</h3><p class="small text-body-secondary flex-grow-1">Primer circuito de control: fuente, resistencia, LED e interruptor.</p><a class="btn btn-outline-primary btn-sm" href="Practica%201.pdf" target="_blank" rel="noopener">Abrir PDF</a></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body d-flex flex-column"><span class="badge text-bg-secondary align-self-start mb-2">Primer parcial</span><h3 class="h6">Práctica 2: Control de un buzzer mediante un relé de 5 V</h3><p class="small text-body-secondary flex-grow-1">Relé electromecánico que separa el circuito de control del de salida.</p><a class="btn btn-outline-primary btn-sm" href="Practica%202.pdf" target="_blank" rel="noopener">Abrir PDF</a></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body d-flex flex-column"><span class="badge text-bg-secondary align-self-start mb-2">Primer parcial</span><h3 class="h6">Práctica 3: Control de dos motores mediante un relé de 5 V</h3><p class="small text-body-secondary flex-grow-1">Un solo relé conecta y desconecta la alimentación de dos motores DC.</p><a class="btn btn-outline-primary btn-sm" href="Practica%203.pdf" target="_blank" rel="noopener">Abrir PDF</a></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body d-flex flex-column"><span class="badge text-bg-secondary align-self-start mb-2">Segundo parcial</span><h3 class="h6">Práctica 11: Servomotor y sensor ultrasónico</h3><p class="small text-body-secondary flex-grow-1">Arduino Uno con HC-SR04, LDR y servomotor: apertura, alerta o reposo según distancia e iluminación.</p><a class="btn btn-outline-primary btn-sm" href="Practica%2011.pdf" target="_blank" rel="noopener">Abrir PDF</a></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body d-flex flex-column"><span class="badge text-bg-secondary align-self-start mb-2">Segundo parcial</span><h3 class="h6">Práctica 12: Control y monitoreo con sensor de humedad de suelo y servomotor</h3><p class="small text-body-secondary flex-grow-1">Lectura analógica de humedad y potenciómetro; servomotor con map(), LED con PWM y umbral.</p><a class="btn btn-outline-primary btn-sm" href="Practica%2012.pdf" target="_blank" rel="noopener">Abrir PDF</a></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body d-flex flex-column"><span class="badge text-bg-secondary align-self-start mb-2">Segundo parcial</span><h3 class="h6">Práctica 13: Secuenciador de luces LED con NE555 y CD4017</h3><p class="small text-body-secondary flex-grow-1">Temporizador astable y contador de décadas simulados en Proteus.</p><a class="btn btn-outline-primary btn-sm" href="Practica%2013.pdf" target="_blank" rel="noopener">Abrir PDF</a></div></div></div></div></div><div class="tab-pane fade" id="actuadores-audio" role="tabpanel"><div class="row g-3"><div class="col-md-6"><div class="card h-100"><div class="card-body"><span class="badge text-bg-info mb-2">Audio 2</span><h3 class="h6">La automatización explicada fácil: Sensor, PLC y actuador</h3><audio controls preload="metadata" class="w-100" src="audios/2.mp3">Tu navegador no admite audio. Archivo esperado: audios/2.mp3</audio></div></div></div></div></div><div class="tab-pane fade" id="actuadores-apps" role="tabpanel"><ul class="list-unstyled"><li><strong>Relé electromecánico:</strong> Control de motores, lámparas, electrodomésticos y sistemas de seguridad.</li><li><strong>Buzzer:</strong> Alarmas, avisos de seguridad y temporizadores.</li><li><strong>Motor de corriente directa:</strong> Robots, ventiladores, bombas y transportadores.</li><li><strong>Servomotor:</strong> Barreras, brazos robóticos, cerraduras y timones.</li><li><strong>LED y secuenciador NE555 + CD4017:</strong> Luces de aviso, rótulos y efectos decorativos.</li></ul></div></div></div></section><section id="microcontroladores" class="bg-body py-5"><div class="container"><h2>Microcontroladores</h2><p>Circuitos programables que leen entradas, ejecutan un programa y controlan salidas. Se trabajó con las familias AVR (Arduino) y PIC.</p><ul class="nav nav-pills mb-3 flex-wrap gap-1" role="tablist"><li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#microcontroladores-tipos" type="button" role="tab">Familias</button></li><li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#microcontroladores-videos" type="button" role="tab">Videos</button></li><li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#microcontroladores-practicas" type="button" role="tab">Prácticas (PDFs)</button></li><li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#microcontroladores-audio" type="button" role="tab">Audio</button></li><li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#microcontroladores-apps" type="button" role="tab">Aplicaciones</button></li></ul><div class="tab-content"><div class="tab-pane fade show active" id="microcontroladores-tipos" role="tabpanel"><div class="row g-3"><div class="col-md-6 col-lg-4"><div class="card h-100 shadow-sm"><div class="card-body d-flex flex-column"><span class="badge text-bg-primary align-self-start mb-2">Familia AVR · 8 bits</span><h3 class="h5">Arduino Uno (ATmega328P)</h3><p class="text-body-secondary flex-grow-1">Placa de desarrollo con el microcontrolador ATmega328P (familia AVR de 8 bits), programada en C++ con el IDE de Arduino.</p><button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#m-arduino">Ver información</button></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100 shadow-sm"><div class="card-body d-flex flex-column"><span class="badge text-bg-primary align-self-start mb-2">Familia PIC · 8 bits</span><h3 class="h5">PIC16F876</h3><p class="text-body-secondary flex-grow-1">Microcontrolador de 8 bits y 28 pines de la familia PIC16 de Microchip, programado en C con MPLAB X IDE y el compilador XC8.</p><button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#m-pic876">Ver información</button></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100 shadow-sm"><div class="card-body d-flex flex-column"><span class="badge text-bg-primary align-self-start mb-2">Familia PIC · 8 bits</span><h3 class="h5">PIC16F84</h3><p class="text-body-secondary flex-grow-1">Microcontrolador PIC16 de 18 pines con puertos A (5 bits) y B (8 bits). No tiene ADC: solo entradas y salidas digitales.</p><button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#m-pic84">Ver información</button></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100 shadow-sm"><div class="card-body d-flex flex-column"><span class="badge text-bg-primary align-self-start mb-2">Herramientas y flujo</span><h3 class="h5">Programación de microcontroladores</h3><p class="text-body-secondary flex-grow-1">Escribir un programa, compilarlo a código máquina (.hex) y cargarlo o simularlo en el microcontrolador.</p><button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#m-prog">Ver información</button></div></div></div></div></div><div class="tab-pane fade" id="microcontroladores-videos" role="tabpanel"><div class="row g-3"><div class="col-md-6"><div class="card h-100"><div class="card-body"><span class="badge text-bg-danger mb-2">Video 3</span><h3 class="h6">Temporizadores TON y TOF en PLC</h3><button class="btn btn-danger btn-sm" data-video="3">Ver video 3</button></div></div></div><div class="col-md-6"><div class="card h-100"><div class="card-body"><span class="badge text-bg-danger mb-2">Video 4</span><h3 class="h6">Tail-chaining: por qué dos interrupciones cuestan menos que dos</h3><button class="btn btn-danger btn-sm" data-video="4">Ver video 4</button></div></div></div></div></div><div class="tab-pane fade" id="microcontroladores-practicas" role="tabpanel"><div class="row g-3"><div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body d-flex flex-column"><span class="badge text-bg-secondary align-self-start mb-2">Primer parcial</span><h3 class="h6">Práctica 5: Control de un LED mediante un pulsador con Arduino UNO</h3><p class="small text-body-secondary flex-grow-1">Entradas y salidas digitales, pull-down y antirrebote.</p><a class="btn btn-outline-primary btn-sm" href="Practica%205.pdf" target="_blank" rel="noopener">Abrir PDF</a></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body d-flex flex-column"><span class="badge text-bg-secondary align-self-start mb-2">Primer parcial</span><h3 class="h6">Práctica 6: Lectura de un potenciómetro y visualización en LCD con Arduino</h3><p class="small text-body-secondary flex-grow-1">analogRead(), map() y LCD 16×2 con LiquidCrystal.</p><a class="btn btn-outline-primary btn-sm" href="Practica%206.pdf" target="_blank" rel="noopener">Abrir PDF</a></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body d-flex flex-column"><span class="badge text-bg-secondary align-self-start mb-2">Primer parcial</span><h3 class="h6">Práctica 7: Medición de temperatura con Arduino y LM35</h3><p class="small text-body-secondary flex-grow-1">Sensor lineal de 10 mV/°C leído con el ADC y mostrado en LCD.</p><a class="btn btn-outline-primary btn-sm" href="Practica%207.pdf" target="_blank" rel="noopener">Abrir PDF</a></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body d-flex flex-column"><span class="badge text-bg-secondary align-self-start mb-2">Primer parcial</span><h3 class="h6">Práctica 8: Medición de temperatura y humedad con DHT11, Arduino UNO y LCD 16×2</h3><p class="small text-body-secondary flex-grow-1">Sensor digital de un hilo, validación con isnan() y mensajes en LCD.</p><a class="btn btn-outline-primary btn-sm" href="Practica%208.pdf" target="_blank" rel="noopener">Abrir PDF</a></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body d-flex flex-column"><span class="badge text-bg-secondary align-self-start mb-2">Primer parcial</span><h3 class="h6">Práctica 9: Control automático de un LED mediante un sensor LDR y Arduino</h3><p class="small text-body-secondary flex-grow-1">Divisor de voltaje con LDR y umbral de luz.</p><a class="btn btn-outline-primary btn-sm" href="Practica%209.pdf" target="_blank" rel="noopener">Abrir PDF</a></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body d-flex flex-column"><span class="badge text-bg-secondary align-self-start mb-2">Primer parcial</span><h3 class="h6">Práctica 10: Detector de movimiento con sensor PIR y Arduino UNO</h3><p class="small text-body-secondary flex-grow-1">Entrada digital del PIR que activa LEDs y buzzer.</p><a class="btn btn-outline-primary btn-sm" href="Practica%2010.pdf" target="_blank" rel="noopener">Abrir PDF</a></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body d-flex flex-column"><span class="badge text-bg-secondary align-self-start mb-2">Segundo parcial</span><h3 class="h6">Práctica 11: Servomotor y sensor ultrasónico</h3><p class="small text-body-secondary flex-grow-1">Arduino Uno con HC-SR04, LDR y servomotor: apertura, alerta o reposo según distancia e iluminación.</p><a class="btn btn-outline-primary btn-sm" href="Practica%2011.pdf" target="_blank" rel="noopener">Abrir PDF</a></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body d-flex flex-column"><span class="badge text-bg-secondary align-self-start mb-2">Segundo parcial</span><h3 class="h6">Práctica 12: Control y monitoreo con sensor de humedad de suelo y servomotor</h3><p class="small text-body-secondary flex-grow-1">Lectura analógica de humedad y potenciómetro; servomotor con map(), LED con PWM y umbral.</p><a class="btn btn-outline-primary btn-sm" href="Practica%2012.pdf" target="_blank" rel="noopener">Abrir PDF</a></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body d-flex flex-column"><span class="badge text-bg-secondary align-self-start mb-2">Segundo parcial</span><h3 class="h6">Práctica 14: Parpadeo de LED con el PIC16F876</h3><p class="small text-body-secondary flex-grow-1">Programa en C con MPLAB X y XC8, simulado en SimulIDE.</p><a class="btn btn-outline-primary btn-sm" href="Practica%2014.pdf" target="_blank" rel="noopener">Abrir PDF</a></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body d-flex flex-column"><span class="badge text-bg-secondary align-self-start mb-2">Segundo parcial</span><h3 class="h6">Práctica 15: Semáforo inteligente</h3><p class="small text-body-secondary flex-grow-1">PIC16F84 con botón peatonal, antirrebote y fases temporizadas en SimulIDE.</p><a class="btn btn-outline-primary btn-sm" href="Practica%2015.pdf" target="_blank" rel="noopener">Abrir PDF</a></div></div></div></div></div><div class="tab-pane fade" id="microcontroladores-audio" role="tabpanel"><div class="row g-3"><div class="col-md-6"><div class="card h-100"><div class="card-body"><span class="badge text-bg-info mb-2">Audio 1</span><h3 class="h6">¿Qué hace realmente un ingeniero de embebidos?</h3><audio controls preload="metadata" class="w-100" src="audios/1.mp3">Tu navegador no admite audio. Archivo esperado: audios/1.mp3</audio></div></div></div></div></div><div class="tab-pane fade" id="microcontroladores-apps" role="tabpanel"><ul class="list-unstyled"><li><strong>Arduino Uno (ATmega328P):</strong> Prototipos, robótica, domótica e instrumentación.</li><li><strong>PIC16F876:</strong> Control embebido, temporizadores y electrodomésticos.</li><li><strong>PIC16F84:</strong> Control de tráfico y máquinas de estados.</li><li><strong>Programación de microcontroladores:</strong> Cualquier sistema embebido: electrodomésticos, automóviles, instrumentación.</li></ul></div></div></div></section><section id="interfaces" class="bg-body-tertiary py-5"><div class="container"><h2>Interfaces</h2><p>Medios de comunicación entre una persona y una máquina (hombre-máquina) o entre dispositivos (máquina-máquina).</p><ul class="nav nav-pills mb-3 flex-wrap gap-1" role="tablist"><li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#interfaces-tipos" type="button" role="tab">Tipos</button></li><li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#interfaces-videos" type="button" role="tab">Videos</button></li><li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#interfaces-practicas" type="button" role="tab">Prácticas (PDFs)</button></li><li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#interfaces-audio" type="button" role="tab">Audio</button></li><li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#interfaces-apps" type="button" role="tab">Aplicaciones</button></li></ul><div class="tab-content"><div class="tab-pane fade show active" id="interfaces-tipos" role="tabpanel"><div class="row g-3"><div class="col-md-6 col-lg-4"><div class="card h-100 shadow-sm"><div class="card-body d-flex flex-column"><span class="badge text-bg-primary align-self-start mb-2">Hombre-máquina</span><h3 class="h5">Interfaz hombre-máquina (HMI)</h3><p class="text-body-secondary flex-grow-1">Medio por el cual una persona da órdenes a un sistema (entradas) y recibe información de él (salidas).</p><button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#m-hm">Ver información</button></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100 shadow-sm"><div class="card-body d-flex flex-column"><span class="badge text-bg-primary align-self-start mb-2">Máquina-máquina</span><h3 class="h5">Interfaz máquina-máquina (M2M)</h3><p class="text-body-secondary flex-grow-1">Intercambio de señales o datos entre dispositivos sin intervención de una persona.</p><button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#m-mm">Ver información</button></div></div></div></div></div><div class="tab-pane fade" id="interfaces-videos" role="tabpanel"><div class="row g-3"><div class="col-md-6"><div class="card h-100"><div class="card-body"><span class="badge text-bg-danger mb-2">Video 5</span><h3 class="h6">¿Qué son las INTERFACES HOMBRE - MÁQUINA?</h3><button class="btn btn-danger btn-sm" data-video="5">Ver video 5</button></div></div></div></div></div><div class="tab-pane fade" id="interfaces-practicas" role="tabpanel"><div class="row g-3"><div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body d-flex flex-column"><span class="badge text-bg-secondary align-self-start mb-2">Primer parcial</span><h3 class="h6">Práctica 4: Decodificador BCD a 7 segmentos con 7447</h3><p class="small text-body-secondary flex-grow-1">DIP switch de 4 bits mostrado en un display de ánodo común.</p><a class="btn btn-outline-primary btn-sm" href="Practica%204.pdf" target="_blank" rel="noopener">Abrir PDF</a></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body d-flex flex-column"><span class="badge text-bg-secondary align-self-start mb-2">Primer parcial</span><h3 class="h6">Práctica 5: Control de un LED mediante un pulsador con Arduino UNO</h3><p class="small text-body-secondary flex-grow-1">Entradas y salidas digitales, pull-down y antirrebote.</p><a class="btn btn-outline-primary btn-sm" href="Practica%205.pdf" target="_blank" rel="noopener">Abrir PDF</a></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body d-flex flex-column"><span class="badge text-bg-secondary align-self-start mb-2">Primer parcial</span><h3 class="h6">Práctica 6: Lectura de un potenciómetro y visualización en LCD con Arduino</h3><p class="small text-body-secondary flex-grow-1">analogRead(), map() y LCD 16×2 con LiquidCrystal.</p><a class="btn btn-outline-primary btn-sm" href="Practica%206.pdf" target="_blank" rel="noopener">Abrir PDF</a></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body d-flex flex-column"><span class="badge text-bg-secondary align-self-start mb-2">Primer parcial</span><h3 class="h6">Práctica 7: Medición de temperatura con Arduino y LM35</h3><p class="small text-body-secondary flex-grow-1">Sensor lineal de 10 mV/°C leído con el ADC y mostrado en LCD.</p><a class="btn btn-outline-primary btn-sm" href="Practica%207.pdf" target="_blank" rel="noopener">Abrir PDF</a></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body d-flex flex-column"><span class="badge text-bg-secondary align-self-start mb-2">Primer parcial</span><h3 class="h6">Práctica 8: Medición de temperatura y humedad con DHT11, Arduino UNO y LCD 16×2</h3><p class="small text-body-secondary flex-grow-1">Sensor digital de un hilo, validación con isnan() y mensajes en LCD.</p><a class="btn btn-outline-primary btn-sm" href="Practica%208.pdf" target="_blank" rel="noopener">Abrir PDF</a></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body d-flex flex-column"><span class="badge text-bg-secondary align-self-start mb-2">Segundo parcial</span><h3 class="h6">Práctica 15: Semáforo inteligente</h3><p class="small text-body-secondary flex-grow-1">PIC16F84 con botón peatonal, antirrebote y fases temporizadas en SimulIDE.</p><a class="btn btn-outline-primary btn-sm" href="Practica%2015.pdf" target="_blank" rel="noopener">Abrir PDF</a></div></div></div></div></div><div class="tab-pane fade" id="interfaces-audio" role="tabpanel"><div class="row g-3"><div class="col-md-6"><div class="card h-100"><div class="card-body"><span class="badge text-bg-info mb-2">Audio 3</span><h3 class="h6">HMI vs PLC: Claves para entender su papel en la industria</h3><audio controls preload="metadata" class="w-100" src="audios/3.mp3">Tu navegador no admite audio. Archivo esperado: audios/3.mp3</audio></div></div></div></div></div><div class="tab-pane fade" id="interfaces-apps" role="tabpanel"><ul class="list-unstyled"><li><strong>Interfaz hombre-máquina (HMI):</strong> Paneles HMI industriales, electrodomésticos, cajeros y tableros de control.</li><li><strong>Interfaz máquina-máquina (M2M):</strong> Automatización industrial, IoT, domótica y agricultura de precisión.</li></ul></div></div></div></section>
+<section id="practicas" class="container py-5"><h2>Prácticas en PDF</h2><h3 class="h5 mt-3">Primer parcial (Prácticas 1–10)</h3><div class="row g-3 mb-4"><div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body d-flex flex-column"><span class="badge text-bg-secondary align-self-start mb-2">Primer parcial</span><h3 class="h6">Práctica 1: Circuito básico con LED, resistencia e interruptor</h3><p class="small text-body-secondary flex-grow-1">Primer circuito de control: fuente, resistencia, LED e interruptor.</p><a class="btn btn-outline-primary btn-sm" href="Practica%201.pdf" target="_blank" rel="noopener">Abrir PDF</a></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body d-flex flex-column"><span class="badge text-bg-secondary align-self-start mb-2">Primer parcial</span><h3 class="h6">Práctica 2: Control de un buzzer mediante un relé de 5 V</h3><p class="small text-body-secondary flex-grow-1">Relé electromecánico que separa el circuito de control del de salida.</p><a class="btn btn-outline-primary btn-sm" href="Practica%202.pdf" target="_blank" rel="noopener">Abrir PDF</a></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body d-flex flex-column"><span class="badge text-bg-secondary align-self-start mb-2">Primer parcial</span><h3 class="h6">Práctica 3: Control de dos motores mediante un relé de 5 V</h3><p class="small text-body-secondary flex-grow-1">Un solo relé conecta y desconecta la alimentación de dos motores DC.</p><a class="btn btn-outline-primary btn-sm" href="Practica%203.pdf" target="_blank" rel="noopener">Abrir PDF</a></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body d-flex flex-column"><span class="badge text-bg-secondary align-self-start mb-2">Primer parcial</span><h3 class="h6">Práctica 4: Decodificador BCD a 7 segmentos con 7447</h3><p class="small text-body-secondary flex-grow-1">DIP switch de 4 bits mostrado en un display de ánodo común.</p><a class="btn btn-outline-primary btn-sm" href="Practica%204.pdf" target="_blank" rel="noopener">Abrir PDF</a></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body d-flex flex-column"><span class="badge text-bg-secondary align-self-start mb-2">Primer parcial</span><h3 class="h6">Práctica 5: Control de un LED mediante un pulsador con Arduino UNO</h3><p class="small text-body-secondary flex-grow-1">Entradas y salidas digitales, pull-down y antirrebote.</p><a class="btn btn-outline-primary btn-sm" href="Practica%205.pdf" target="_blank" rel="noopener">Abrir PDF</a></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body d-flex flex-column"><span class="badge text-bg-secondary align-self-start mb-2">Primer parcial</span><h3 class="h6">Práctica 6: Lectura de un potenciómetro y visualización en LCD con Arduino</h3><p class="small text-body-secondary flex-grow-1">analogRead(), map() y LCD 16×2 con LiquidCrystal.</p><a class="btn btn-outline-primary btn-sm" href="Practica%206.pdf" target="_blank" rel="noopener">Abrir PDF</a></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body d-flex flex-column"><span class="badge text-bg-secondary align-self-start mb-2">Primer parcial</span><h3 class="h6">Práctica 7: Medición de temperatura con Arduino y LM35</h3><p class="small text-body-secondary flex-grow-1">Sensor lineal de 10 mV/°C leído con el ADC y mostrado en LCD.</p><a class="btn btn-outline-primary btn-sm" href="Practica%207.pdf" target="_blank" rel="noopener">Abrir PDF</a></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body d-flex flex-column"><span class="badge text-bg-secondary align-self-start mb-2">Primer parcial</span><h3 class="h6">Práctica 8: Medición de temperatura y humedad con DHT11, Arduino UNO y LCD 16×2</h3><p class="small text-body-secondary flex-grow-1">Sensor digital de un hilo, validación con isnan() y mensajes en LCD.</p><a class="btn btn-outline-primary btn-sm" href="Practica%208.pdf" target="_blank" rel="noopener">Abrir PDF</a></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body d-flex flex-column"><span class="badge text-bg-secondary align-self-start mb-2">Primer parcial</span><h3 class="h6">Práctica 9: Control automático de un LED mediante un sensor LDR y Arduino</h3><p class="small text-body-secondary flex-grow-1">Divisor de voltaje con LDR y umbral de luz.</p><a class="btn btn-outline-primary btn-sm" href="Practica%209.pdf" target="_blank" rel="noopener">Abrir PDF</a></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body d-flex flex-column"><span class="badge text-bg-secondary align-self-start mb-2">Primer parcial</span><h3 class="h6">Práctica 10: Detector de movimiento con sensor PIR y Arduino UNO</h3><p class="small text-body-secondary flex-grow-1">Entrada digital del PIR que activa LEDs y buzzer.</p><a class="btn btn-outline-primary btn-sm" href="Practica%2010.pdf" target="_blank" rel="noopener">Abrir PDF</a></div></div></div></div><h3 class="h5">Segundo parcial (Prácticas 11–15)</h3><div class="row g-3"><div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body d-flex flex-column"><span class="badge text-bg-secondary align-self-start mb-2">Segundo parcial</span><h3 class="h6">Práctica 11: Servomotor y sensor ultrasónico</h3><p class="small text-body-secondary flex-grow-1">Arduino Uno con HC-SR04, LDR y servomotor: apertura, alerta o reposo según distancia e iluminación.</p><a class="btn btn-outline-primary btn-sm" href="Practica%2011.pdf" target="_blank" rel="noopener">Abrir PDF</a></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body d-flex flex-column"><span class="badge text-bg-secondary align-self-start mb-2">Segundo parcial</span><h3 class="h6">Práctica 12: Control y monitoreo con sensor de humedad de suelo y servomotor</h3><p class="small text-body-secondary flex-grow-1">Lectura analógica de humedad y potenciómetro; servomotor con map(), LED con PWM y umbral.</p><a class="btn btn-outline-primary btn-sm" href="Practica%2012.pdf" target="_blank" rel="noopener">Abrir PDF</a></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body d-flex flex-column"><span class="badge text-bg-secondary align-self-start mb-2">Segundo parcial</span><h3 class="h6">Práctica 13: Secuenciador de luces LED con NE555 y CD4017</h3><p class="small text-body-secondary flex-grow-1">Temporizador astable y contador de décadas simulados en Proteus.</p><a class="btn btn-outline-primary btn-sm" href="Practica%2013.pdf" target="_blank" rel="noopener">Abrir PDF</a></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body d-flex flex-column"><span class="badge text-bg-secondary align-self-start mb-2">Segundo parcial</span><h3 class="h6">Práctica 14: Parpadeo de LED con el PIC16F876</h3><p class="small text-body-secondary flex-grow-1">Programa en C con MPLAB X y XC8, simulado en SimulIDE.</p><a class="btn btn-outline-primary btn-sm" href="Practica%2014.pdf" target="_blank" rel="noopener">Abrir PDF</a></div></div></div><div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body d-flex flex-column"><span class="badge text-bg-secondary align-self-start mb-2">Segundo parcial</span><h3 class="h6">Práctica 15: Semáforo inteligente</h3><p class="small text-body-secondary flex-grow-1">PIC16F84 con botón peatonal, antirrebote y fases temporizadas en SimulIDE.</p><a class="btn btn-outline-primary btn-sm" href="Practica%2015.pdf" target="_blank" rel="noopener">Abrir PDF</a></div></div></div></div></section>
+<section id="infografia" class="bg-body-tertiary py-5"><div class="container"><h2>Infografías</h2><div class="row g-4"><div class="col-md-6"><figure class="text-center"><img src="Infografia.png" class="img-fluid rounded border zoom" alt="Infografía del primer parcial" data-cap="Infografía del primer parcial" onerror="this.replaceWith(Object.assign(document.createElement('p'),{className:'text-warning',textContent:'Falta el archivo Infografia.png junto a index.html'}))"><figcaption class="small text-body-secondary">Primer parcial · Fundamentos y conceptos de la arquitectura PIC18. Clic para ampliar.</figcaption></figure></div><div class="col-md-6"><figure class="text-center"><img src="Infografia-parcial-2.png" class="img-fluid rounded border zoom" alt="Infografía del segundo parcial" data-cap="Infografía del segundo parcial" onerror="this.replaceWith(Object.assign(document.createElement('p'),{className:'text-warning',textContent:'Falta el archivo Infografia-parcial-2.png junto a index.html'}))"><figcaption class="small text-body-secondary">Segundo parcial. Clic para ampliar.</figcaption></figure></div></div></div></section>
+<section id="simulaciones" class="container py-5"><h2>Galería de simulaciones</h2><div class="d-flex flex-wrap gap-2 mb-3" id="filtros"><button class="btn btn-sm btn-primary" data-f="all">Todas</button><button class="btn btn-sm btn-outline-primary" data-f="par1">Primer parcial</button><button class="btn btn-sm btn-outline-primary" data-f="par2">Segundo parcial</button><button class="btn btn-sm btn-outline-primary" data-f="1">Práctica 1</button><button class="btn btn-sm btn-outline-primary" data-f="2">Práctica 2</button><button class="btn btn-sm btn-outline-primary" data-f="3">Práctica 3</button><button class="btn btn-sm btn-outline-primary" data-f="4">Práctica 4</button><button class="btn btn-sm btn-outline-primary" data-f="5">Práctica 5</button><button class="btn btn-sm btn-outline-primary" data-f="6">Práctica 6</button><button class="btn btn-sm btn-outline-primary" data-f="7">Práctica 7</button><button class="btn btn-sm btn-outline-primary" data-f="8">Práctica 8</button><button class="btn btn-sm btn-outline-primary" data-f="9">Práctica 9</button><button class="btn btn-sm btn-outline-primary" data-f="10">Práctica 10</button><button class="btn btn-sm btn-outline-primary" data-f="11">Práctica 11</button><button class="btn btn-sm btn-outline-primary" data-f="12">Práctica 12</button><button class="btn btn-sm btn-outline-primary" data-f="13">Práctica 13</button><button class="btn btn-sm btn-outline-primary" data-f="14">Práctica 14</button><button class="btn btn-sm btn-outline-primary" data-f="15">Práctica 15</button></div><div class="row g-3" id="galeria"><div class="col-6 col-md-4 col-lg-3 gi" data-p="1"><figure class="m-0"><img loading="lazy" src="img/sim-01.jpg" class="img-fluid rounded border zoom" alt="Simulación del circuito de la práctica 1 con el interruptor abierto y el LED apagado" data-cap="Simulación del circuito de la práctica 1 con el interruptor abierto y el LED apagado"><figcaption class="small text-body-secondary">Fig. 1. Simulación del circuito de la práctica 1 con el interruptor abierto y el LED apagado</figcaption></figure></div><div class="col-6 col-md-4 col-lg-3 gi" data-p="1"><figure class="m-0"><img loading="lazy" src="img/sim-02.jpg" class="img-fluid rounded border zoom" alt="Simulación del circuito de la práctica 1 con el interruptor cerrado y el LED encendido" data-cap="Simulación del circuito de la práctica 1 con el interruptor cerrado y el LED encendido"><figcaption class="small text-body-secondary">Fig. 2. Simulación del circuito de la práctica 1 con el interruptor cerrado y el LED encendido</figcaption></figure></div><div class="col-6 col-md-4 col-lg-3 gi" data-p="2"><figure class="m-0"><img loading="lazy" src="img/sim-03.jpg" class="img-fluid rounded border zoom" alt="Simulación del control de un buzzer con relé de 5 V con el relé en reposo" data-cap="Simulación del control de un buzzer con relé de 5 V con el relé en reposo"><figcaption class="small text-body-secondary">Fig. 3. Simulación del control de un buzzer con relé de 5 V con el relé en reposo</figcaption></figure></div><div class="col-6 col-md-4 col-lg-3 gi" data-p="2"><figure class="m-0"><img loading="lazy" src="img/sim-04.jpg" class="img-fluid rounded border zoom" alt="Simulación del control de un buzzer con relé de 5 V con el relé activado" data-cap="Simulación del control de un buzzer con relé de 5 V con el relé activado"><figcaption class="small text-body-secondary">Fig. 4. Simulación del control de un buzzer con relé de 5 V con el relé activado</figcaption></figure></div><div class="col-6 col-md-4 col-lg-3 gi" data-p="3"><figure class="m-0"><img loading="lazy" src="img/sim-05.jpg" class="img-fluid rounded border zoom" alt="Simulación del control de dos motores con relé con los motores detenidos" data-cap="Simulación del control de dos motores con relé con los motores detenidos"><figcaption class="small text-body-secondary">Fig. 5. Simulación del control de dos motores con relé con los motores detenidos</figcaption></figure></div><div class="col-6 col-md-4 col-lg-3 gi" data-p="3"><figure class="m-0"><img loading="lazy" src="img/sim-06.jpg" class="img-fluid rounded border zoom" alt="Simulación del control de dos motores con relé con los motores en funcionamiento (primera captura)" data-cap="Simulación del control de dos motores con relé con los motores en funcionamiento (primera captura)"><figcaption class="small text-body-secondary">Fig. 6. Simulación del control de dos motores con relé con los motores en funcionamiento (primera captura)</figcaption></figure></div><div class="col-6 col-md-4 col-lg-3 gi" data-p="3"><figure class="m-0"><img loading="lazy" src="img/sim-07.jpg" class="img-fluid rounded border zoom" alt="Simulación del control de dos motores con relé con los motores en funcionamiento (segunda captura)" data-cap="Simulación del control de dos motores con relé con los motores en funcionamiento (segunda captura)"><figcaption class="small text-body-secondary">Fig. 7. Simulación del control de dos motores con relé con los motores en funcionamiento (segunda captura)</figcaption></figure></div><div class="col-6 col-md-4 col-lg-3 gi" data-p="4"><figure class="m-0"><img loading="lazy" src="img/sim-08.jpg" class="img-fluid rounded border zoom" alt="Simulación del decodificador BCD a 7 segmentos con el 7447 (primera captura)" data-cap="Simulación del decodificador BCD a 7 segmentos con el 7447 (primera captura)"><figcaption class="small text-body-secondary">Fig. 8. Simulación del decodificador BCD a 7 segmentos con el 7447 (primera captura)</figcaption></figure></div><div class="col-6 col-md-4 col-lg-3 gi" data-p="4"><figure class="m-0"><img loading="lazy" src="img/sim-09.jpg" class="img-fluid rounded border zoom" alt="Simulación del decodificador BCD a 7 segmentos con el 7447 (segunda captura)" data-cap="Simulación del decodificador BCD a 7 segmentos con el 7447 (segunda captura)"><figcaption class="small text-body-secondary">Fig. 9. Simulación del decodificador BCD a 7 segmentos con el 7447 (segunda captura)</figcaption></figure></div><div class="col-6 col-md-4 col-lg-3 gi" data-p="5"><figure class="m-0"><img loading="lazy" src="img/sim-10.jpg" class="img-fluid rounded border zoom" alt="Simulación del circuito de la práctica 5 con el LED apagado" data-cap="Simulación del circuito de la práctica 5 con el LED apagado"><figcaption class="small text-body-secondary">Fig. 10. Simulación del circuito de la práctica 5 con el LED apagado</figcaption></figure></div><div class="col-6 col-md-4 col-lg-3 gi" data-p="5"><figure class="m-0"><img loading="lazy" src="img/sim-11.jpg" class="img-fluid rounded border zoom" alt="Simulación del circuito de la práctica 5 con el LED encendido" data-cap="Simulación del circuito de la práctica 5 con el LED encendido"><figcaption class="small text-body-secondary">Fig. 11. Simulación del circuito de la práctica 5 con el LED encendido</figcaption></figure></div><div class="col-6 col-md-4 col-lg-3 gi" data-p="6"><figure class="m-0"><img loading="lazy" src="img/sim-12.jpg" class="img-fluid rounded border zoom" alt="Simulación de la práctica 6 con la pantalla LCD sin datos" data-cap="Simulación de la práctica 6 con la pantalla LCD sin datos"><figcaption class="small text-body-secondary">Fig. 12. Simulación de la práctica 6 con la pantalla LCD sin datos</figcaption></figure></div><div class="col-6 col-md-4 col-lg-3 gi" data-p="6"><figure class="m-0"><img loading="lazy" src="img/sim-13.jpg" class="img-fluid rounded border zoom" alt="Simulación de la práctica 6 con el nivel del potenciómetro en la LCD" data-cap="Simulación de la práctica 6 con el nivel del potenciómetro en la LCD"><figcaption class="small text-body-secondary">Fig. 13. Simulación de la práctica 6 con el nivel del potenciómetro en la LCD</figcaption></figure></div><div class="col-6 col-md-4 col-lg-3 gi" data-p="7"><figure class="m-0"><img loading="lazy" src="img/sim-14.jpg" class="img-fluid rounded border zoom" alt="Simulación de la práctica 7 con la pantalla LCD sin datos" data-cap="Simulación de la práctica 7 con la pantalla LCD sin datos"><figcaption class="small text-body-secondary">Fig. 14. Simulación de la práctica 7 con la pantalla LCD sin datos</figcaption></figure></div><div class="col-6 col-md-4 col-lg-3 gi" data-p="7"><figure class="m-0"><img loading="lazy" src="img/sim-15.jpg" class="img-fluid rounded border zoom" alt="Simulación de la práctica 7 con la temperatura en la LCD" data-cap="Simulación de la práctica 7 con la temperatura en la LCD"><figcaption class="small text-body-secondary">Fig. 15. Simulación de la práctica 7 con la temperatura en la LCD</figcaption></figure></div><div class="col-6 col-md-4 col-lg-3 gi" data-p="8"><figure class="m-0"><img loading="lazy" src="img/sim-16.jpg" class="img-fluid rounded border zoom" alt="Simulación de la práctica 8 con la pantalla LCD sin datos" data-cap="Simulación de la práctica 8 con la pantalla LCD sin datos"><figcaption class="small text-body-secondary">Fig. 16. Simulación de la práctica 8 con la pantalla LCD sin datos</figcaption></figure></div><div class="col-6 col-md-4 col-lg-3 gi" data-p="8"><figure class="m-0"><img loading="lazy" src="img/sim-17.jpg" class="img-fluid rounded border zoom" alt="Simulación de la práctica 8 con temperatura y humedad en la LCD" data-cap="Simulación de la práctica 8 con temperatura y humedad en la LCD"><figcaption class="small text-body-secondary">Fig. 17. Simulación de la práctica 8 con temperatura y humedad en la LCD</figcaption></figure></div><div class="col-6 col-md-4 col-lg-3 gi" data-p="9"><figure class="m-0"><img loading="lazy" src="img/sim-18.jpg" class="img-fluid rounded border zoom" alt="Simulación del circuito de la práctica 9 con el LED apagado" data-cap="Simulación del circuito de la práctica 9 con el LED apagado"><figcaption class="small text-body-secondary">Fig. 18. Simulación del circuito de la práctica 9 con el LED apagado</figcaption></figure></div><div class="col-6 col-md-4 col-lg-3 gi" data-p="9"><figure class="m-0"><img loading="lazy" src="img/sim-19.jpg" class="img-fluid rounded border zoom" alt="Simulación del circuito de la práctica 9 con el LED encendido" data-cap="Simulación del circuito de la práctica 9 con el LED encendido"><figcaption class="small text-body-secondary">Fig. 19. Simulación del circuito de la práctica 9 con el LED encendido</figcaption></figure></div><div class="col-6 col-md-4 col-lg-3 gi" data-p="10"><figure class="m-0"><img loading="lazy" src="img/sim-20.jpg" class="img-fluid rounded border zoom" alt="Simulación del detector de movimiento con sensor PIR (primera captura)" data-cap="Simulación del detector de movimiento con sensor PIR (primera captura)"><figcaption class="small text-body-secondary">Fig. 20. Simulación del detector de movimiento con sensor PIR (primera captura)</figcaption></figure></div><div class="col-6 col-md-4 col-lg-3 gi" data-p="10"><figure class="m-0"><img loading="lazy" src="img/sim-21.jpg" class="img-fluid rounded border zoom" alt="Simulación del detector de movimiento con sensor PIR (segunda captura)" data-cap="Simulación del detector de movimiento con sensor PIR (segunda captura)"><figcaption class="small text-body-secondary">Fig. 21. Simulación del detector de movimiento con sensor PIR (segunda captura)</figcaption></figure></div><div class="col-6 col-md-4 col-lg-3 gi" data-p="11"><figure class="m-0"><img loading="lazy" src="img/sim-22.jpg" class="img-fluid rounded border zoom" alt="Diagrama de conexiones del sistema de la práctica 11 en Tinkercad" data-cap="Diagrama de conexiones del sistema de la práctica 11 en Tinkercad"><figcaption class="small text-body-secondary">Fig. 22. Diagrama de conexiones del sistema de la práctica 11 en Tinkercad</figcaption></figure></div><div class="col-6 col-md-4 col-lg-3 gi" data-p="11"><figure class="m-0"><img loading="lazy" src="img/sim-23.jpg" class="img-fluid rounded border zoom" alt="Simulación de la prueba A: apertura nocturna" data-cap="Simulación de la prueba A: apertura nocturna"><figcaption class="small text-body-secondary">Fig. 23. Simulación de la prueba A: apertura nocturna</figcaption></figure></div><div class="col-6 col-md-4 col-lg-3 gi" data-p="11"><figure class="m-0"><img loading="lazy" src="img/sim-24.jpg" class="img-fluid rounded border zoom" alt="Simulación de la prueba B: alerta de aproximación" data-cap="Simulación de la prueba B: alerta de aproximación"><figcaption class="small text-body-secondary">Fig. 24. Simulación de la prueba B: alerta de aproximación</figcaption></figure></div><div class="col-6 col-md-4 col-lg-3 gi" data-p="11"><figure class="m-0"><img loading="lazy" src="img/sim-25.jpg" class="img-fluid rounded border zoom" alt="Simulación de la prueba C: estado de reposo o condición diurna" data-cap="Simulación de la prueba C: estado de reposo o condición diurna"><figcaption class="small text-body-secondary">Fig. 25. Simulación de la prueba C: estado de reposo o condición diurna</figcaption></figure></div><div class="col-6 col-md-4 col-lg-3 gi" data-p="12"><figure class="m-0"><img loading="lazy" src="img/sim-26.jpg" class="img-fluid rounded border zoom" alt="Diagrama de conexiones del sistema de monitoreo en Tinkercad" data-cap="Diagrama de conexiones del sistema de monitoreo en Tinkercad"><figcaption class="small text-body-secondary">Fig. 26. Diagrama de conexiones del sistema de monitoreo en Tinkercad</figcaption></figure></div><div class="col-6 col-md-4 col-lg-3 gi" data-p="12"><figure class="m-0"><img loading="lazy" src="img/sim-27.jpg" class="img-fluid rounded border zoom" alt="Simulación del sistema de monitoreo y control en Tinkercad" data-cap="Simulación del sistema de monitoreo y control en Tinkercad"><figcaption class="small text-body-secondary">Fig. 27. Simulación del sistema de monitoreo y control en Tinkercad</figcaption></figure></div><div class="col-6 col-md-4 col-lg-3 gi" data-p="13"><figure class="m-0"><img loading="lazy" src="img/sim-28.jpg" class="img-fluid rounded border zoom" alt="Circuito secuenciador con NE555 y CD4017 en Proteus" data-cap="Circuito secuenciador con NE555 y CD4017 en Proteus"><figcaption class="small text-body-secondary">Fig. 28. Circuito secuenciador con NE555 y CD4017 en Proteus</figcaption></figure></div><div class="col-6 col-md-4 col-lg-3 gi" data-p="14"><figure class="m-0"><img loading="lazy" src="img/sim-29.jpg" class="img-fluid rounded border zoom" alt="Propiedades del PIC16F876 en SimulIDE con frecuencia de 4 MHz y firmware cargado" data-cap="Propiedades del PIC16F876 en SimulIDE con frecuencia de 4 MHz y firmware cargado"><figcaption class="small text-body-secondary">Fig. 29. Propiedades del PIC16F876 en SimulIDE con frecuencia de 4 MHz y firmware cargado</figcaption></figure></div><div class="col-6 col-md-4 col-lg-3 gi" data-p="14"><figure class="m-0"><img loading="lazy" src="img/sim-30.jpg" class="img-fluid rounded border zoom" alt="Simulación del LED conectado a RB0 en SimulIDE" data-cap="Simulación del LED conectado a RB0 en SimulIDE"><figcaption class="small text-body-secondary">Fig. 30. Simulación del LED conectado a RB0 en SimulIDE</figcaption></figure></div><div class="col-6 col-md-4 col-lg-3 gi" data-p="15"><figure class="m-0"><img loading="lazy" src="img/sim-31.jpg" class="img-fluid rounded border zoom" alt="Diagrama electrónico del semáforo inteligente en SimulIDE" data-cap="Diagrama electrónico del semáforo inteligente en SimulIDE"><figcaption class="small text-body-secondary">Fig. 31. Diagrama electrónico del semáforo inteligente en SimulIDE</figcaption></figure></div><div class="col-6 col-md-4 col-lg-3 gi" data-p="15"><figure class="m-0"><img loading="lazy" src="img/sim-32.jpg" class="img-fluid rounded border zoom" alt="Simulación del semáforo en fase verde" data-cap="Simulación del semáforo en fase verde"><figcaption class="small text-body-secondary">Fig. 32. Simulación del semáforo en fase verde</figcaption></figure></div><div class="col-6 col-md-4 col-lg-3 gi" data-p="15"><figure class="m-0"><img loading="lazy" src="img/sim-33.jpg" class="img-fluid rounded border zoom" alt="Simulación del semáforo en fase amarilla" data-cap="Simulación del semáforo en fase amarilla"><figcaption class="small text-body-secondary">Fig. 33. Simulación del semáforo en fase amarilla</figcaption></figure></div><div class="col-6 col-md-4 col-lg-3 gi" data-p="15"><figure class="m-0"><img loading="lazy" src="img/sim-34.jpg" class="img-fluid rounded border zoom" alt="Simulación del semáforo en fase roja" data-cap="Simulación del semáforo en fase roja"><figcaption class="small text-body-secondary">Fig. 34. Simulación del semáforo en fase roja</figcaption></figure></div><div class="col-6 col-md-4 col-lg-3 gi" data-p="15"><figure class="m-0"><img loading="lazy" src="img/sim-35.jpg" class="img-fluid rounded border zoom" alt="Simulación del semáforo en fase roja con el LED peatonal encendido" data-cap="Simulación del semáforo en fase roja con el LED peatonal encendido"><figcaption class="small text-body-secondary">Fig. 35. Simulación del semáforo en fase roja con el LED peatonal encendido</figcaption></figure></div></div></section>
+<section id="pruebas" class="bg-body-tertiary py-5"><div class="container"><h2>Pruebas de funcionamiento</h2><div class="table-responsive"><table class="table table-striped align-middle">
+ <thead><tr><th>Sensor</th><th>Prueba</th><th>Resultado esperado según el programa</th></tr></thead><tbody><tr><td>Potenciómetro</td><td>Girar de un extremo al otro</td><td>LCD muestra de 0 % a 100 %</td></tr><tr><td>LM35</td><td>Variar la temperatura simulada</td><td>LCD muestra °C coherentes con 10 mV/°C</td></tr><tr><td>DHT11</td><td>Lectura normal y lectura inválida</td><td>Temperatura y humedad en LCD; mensaje de error si falla</td></tr><tr><td>LDR</td><td>Luz alta y luz baja</td><td>LED apagado con luz alta, encendido con luz baja</td></tr><tr><td>PIR</td><td>Con y sin movimiento</td><td>Verde + buzzer con movimiento; rojo sin movimiento</td></tr><tr><td>HC-SR04 + LDR</td><td>Objeto a menos de 10 cm con poca luz</td><td>Servomotor a 90°, LED verde encendido</td></tr><tr><td>HC-SR04</td><td>Objeto entre 15 y 30 cm</td><td>Servomotor a 0°, LED rojo y parpadeo del azul</td></tr><tr><td>Humedad de suelo + servomotor</td><td>Variar la humedad y el potenciómetro</td><td>LED cambia con el umbral de 700; servomotor de 0° a 180°</td></tr><tr><td>NE555 + CD4017</td><td>Simular y mover el potenciómetro RV1</td><td>Los LEDs se encienden en secuencia y cambia la velocidad</td></tr><tr><td>PIC16F876</td><td>Simular el programa</td><td>LED en RB0 enciende y apaga cada 500 ms</td></tr><tr><td>PIC16F84</td><td>Ciclo con y sin botón peatonal</td><td>Verde, amarillo y rojo; con botón, LED peatonal 5 s en rojo</td></tr></tbody></table></div></div></section>
+<section id="conclusion" class="container py-5"><h2>Conclusión</h2><p>Las quince prácticas recorren el camino completo de un sistema programable: sensores que captan una magnitud, microcontroladores (Arduino y PIC) que la procesan con un programa, actuadores que responden y interfaces que comunican el sistema con las personas y con otros dispositivos. Se comprendió que cada elemento tiene límites que hay que considerar, como la resolución del ADC, la precisión de cada sensor, el tiempo de respuesta y la necesidad de interfaces de potencia como el relé.</p><p>Los videos y audios de cada eje refuerzan los temas de ADC, PWM, PLC, interrupciones e interfaces hombre-máquina. Como siguiente paso, la página podría recibir datos reales de un microcontrolador por el puerto serial.</p></section>
+</main>
+<footer class="border-top py-3 text-center small text-body-secondary">Sistemas Programables · Primer y segundo parcial</footer>
+<!-- Ventanas modales -->
+<div class="modal fade" id="m-pot" tabindex="-1" aria-labelledby="t-pot" aria-hidden="true">
+ <div class="modal-dialog modal-xl modal-dialog-scrollable"><div class="modal-content">
+  <div class="modal-header"><h2 class="modal-title fs-4" id="t-pot">Potenciómetro <small class="text-body-secondary fs-6">· Posición (analógico) · Práctica 6</small></h2>
+   <button class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+  <div class="modal-body">
+   <ul class="nav nav-tabs mb-3" role="tablist">
+    <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#pot-a" type="button">Concepto</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#pot-b" type="button">Conexión</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#pot-c" type="button">Código</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#pot-d" type="button">Simulación</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#pot-e" type="button">Análisis</button></li></ul>
+   <div class="tab-content">
+    <div class="tab-pane fade show active" id="pot-a"><p>Resistencia variable de tres terminales que funciona como divisor de voltaje: al girar el eje cambia el voltaje en la terminal central.</p><h3 class="fs-6">Características principales</h3><ul><li>Valor de 1 kΩ en la práctica</li><li>Salida analógica de 0 a 5 V</li><li>Lectura con ADC de 10 bits: 0 a 1023</li></ul></div>
+    <div class="tab-pane fade" id="pot-b"><h3 class="fs-6">Pines y conexión</h3><ul><li>Extremos: 5 V y GND</li><li>Terminal central: A0</li><li>LCD 16×2: RS=7, EN=8, D4–D7=9–12</li></ul></div>
+    <div class="tab-pane fade" id="pot-c"><pre class="code"><code>#include &lt;LiquidCrystal.h&gt;
+
+const int rs = 7;
+const int en = 8;
+const int d4 = 9;
+const int d5 = 10;
+const int d6 = 11;
+const int d7 = 12;
+
+LiquidCrystal lcd(rs, en, d4, d5, d6, d7);
+
+const int potPin = A0;
+int PotValor = 0;
+
+void setup() {
+  lcd.begin(16, 2);
+  lcd.setCursor(0, 0);
+  lcd.print(&quot;Potentiometro&quot;);
+}
+
+void loop() {
+  PotValor = analogRead(potPin);
+
+  // Mapeo del rango 0-1023 a un porcentaje de 0-100
+  int porcentaje = map(PotValor, 0, 1023, 0, 100);
+
+  lcd.setCursor(0, 1);
+  lcd.print(&quot;LEVEL: &quot;);
+  lcd.print(porcentaje);
+  lcd.print(&quot;%   &quot;); // Muestra el símbolo % y borra espacios sobrantes
+
+  delay(200);
+}</code></pre></div>
+    <div class="tab-pane fade" id="pot-d"><div class="row g-3 mb-3"><div class="col-md-6"><img src="img/sim-12.jpg" class="img-fluid rounded border zoom" alt="Simulación de la práctica 6 con la pantalla LCD sin datos" data-cap="Simulación de la práctica 6 con la pantalla LCD sin datos"></div><div class="col-md-6"><img src="img/sim-13.jpg" class="img-fluid rounded border zoom" alt="Simulación de la práctica 6 con el nivel del potenciómetro en la LCD" data-cap="Simulación de la práctica 6 con el nivel del potenciómetro en la LCD"></div></div>
+     <div class="sim card card-body" data-sim="pot"><h3 class="fs-6">Simulador interactivo (basado en el código; no son lecturas reales)</h3><div class="sim-ui"></div></div></div>
+    <div class="tab-pane fade" id="pot-e"><h3 class="fs-6">Interpretación de los datos</h3><p>analogRead() entrega 0–1023 y map() lo convierte a un porcentaje de 0 a 100 %, que se muestra en la LCD (entrada → procesamiento → salida).</p>
+     <h3 class="fs-6">Mejora propuesta</h3><p>Mostrar además el voltaje (lectura × 5/1023) y una barra de nivel en la LCD.</p><h3 class="fs-6">Aplicaciones</h3><p>Controles de volumen, brillo y velocidad.</p></div>
+   </div></div>
+  <div class="modal-footer"><a class="btn btn-outline-primary me-auto" href="Practica%206.pdf" target="_blank" rel="noopener">Abrir PDF de la práctica 6</a>
+   <button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button></div>
+ </div></div></div>
+<div class="modal fade" id="m-lm35" tabindex="-1" aria-labelledby="t-lm35" aria-hidden="true">
+ <div class="modal-dialog modal-xl modal-dialog-scrollable"><div class="modal-content">
+  <div class="modal-header"><h2 class="modal-title fs-4" id="t-lm35">LM35 <small class="text-body-secondary fs-6">· Temperatura (analógico) · Práctica 7</small></h2>
+   <button class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+  <div class="modal-body">
+   <ul class="nav nav-tabs mb-3" role="tablist">
+    <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#lm35-a" type="button">Concepto</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#lm35-b" type="button">Conexión</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#lm35-c" type="button">Código</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#lm35-d" type="button">Simulación</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#lm35-e" type="button">Análisis</button></li></ul>
+   <div class="tab-content">
+    <div class="tab-pane fade show active" id="lm35-a"><p>Sensor de temperatura de precisión con salida lineal proporcional a los grados Celsius, sin calibración externa.</p><h3 class="fs-6">Características principales</h3><ul><li>10 mV por cada °C</li><li>Alimentación de 4 a 30 V</li><li>Precisión aproximada de ±0.5 °C a 25 °C</li></ul></div>
+    <div class="tab-pane fade" id="lm35-b"><h3 class="fs-6">Pines y conexión</h3><ul><li>+Vs a 5 V</li><li>Vout a A0</li><li>GND a tierra</li><li>LCD: RS=12, E=11, D4–D7=5, 4, 3, 2</li></ul></div>
+    <div class="tab-pane fade" id="lm35-c"><pre class="code"><code>#include &lt;LiquidCrystal.h&gt;
+
+// Conexión del LCD: RS, E, D4, D5, D6, D7
+LiquidCrystal lcd(12, 11, 5, 4, 3, 2);
+const int sensor = A0;
+
+void setup() {
+  lcd.begin(16, 2);
+  lcd.setCursor(0, 0);
+  lcd.print(&quot;Temperatura:&quot;);
+}
+
+void loop() {
+  int lectura = analogRead(sensor);
+  float voltaje = lectura * (5.0 / 1023.0);
+  float temperatura = voltaje * 100.0;
+
+  lcd.setCursor(0, 1);
+  lcd.print(&quot;                &quot;); // Limpia la línea anterior
+  lcd.setCursor(0, 1);
+  lcd.print(temperatura);
+  lcd.print(&quot; C&quot;);
+  delay(1000);
+}</code></pre></div>
+    <div class="tab-pane fade" id="lm35-d"><div class="row g-3 mb-3"><div class="col-md-6"><img src="img/sim-14.jpg" class="img-fluid rounded border zoom" alt="Simulación de la práctica 7 con la pantalla LCD sin datos" data-cap="Simulación de la práctica 7 con la pantalla LCD sin datos"></div><div class="col-md-6"><img src="img/sim-15.jpg" class="img-fluid rounded border zoom" alt="Simulación de la práctica 7 con la temperatura en la LCD" data-cap="Simulación de la práctica 7 con la temperatura en la LCD"></div></div>
+     <div class="sim card card-body" data-sim="lm35"><h3 class="fs-6">Simulador interactivo (basado en el código; no son lecturas reales)</h3><div class="sim-ui"></div></div></div>
+    <div class="tab-pane fade" id="lm35-e"><h3 class="fs-6">Interpretación de los datos</h3><p>T = (lectura × 5 / 1023) × 100. Con un ADC de 10 bits cada paso son ≈4.9 mV, es decir ≈0.5 °C de resolución.</p>
+     <h3 class="fs-6">Mejora propuesta</h3><p>Promediar varias lecturas y usar la referencia interna de 1.1 V para ganar resolución.</p><h3 class="fs-6">Aplicaciones</h3><p>Termómetros, control de ventiladores, monitoreo de equipos.</p></div>
+   </div></div>
+  <div class="modal-footer"><a class="btn btn-outline-primary me-auto" href="Practica%207.pdf" target="_blank" rel="noopener">Abrir PDF de la práctica 7</a>
+   <button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button></div>
+ </div></div></div>
+<div class="modal fade" id="m-dht" tabindex="-1" aria-labelledby="t-dht" aria-hidden="true">
+ <div class="modal-dialog modal-xl modal-dialog-scrollable"><div class="modal-content">
+  <div class="modal-header"><h2 class="modal-title fs-4" id="t-dht">DHT11 <small class="text-body-secondary fs-6">· Temperatura y humedad (digital) · Práctica 8</small></h2>
+   <button class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+  <div class="modal-body">
+   <ul class="nav nav-tabs mb-3" role="tablist">
+    <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#dht-a" type="button">Concepto</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#dht-b" type="button">Conexión</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#dht-c" type="button">Código</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#dht-d" type="button">Simulación</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#dht-e" type="button">Análisis</button></li></ul>
+   <div class="tab-content">
+    <div class="tab-pane fade show active" id="dht-a"><p>Sensor digital que integra un elemento para temperatura y otro para humedad relativa y envía los datos por un solo hilo.</p><h3 class="fs-6">Características principales</h3><ul><li>Temperatura: 0–50 °C, ±2 °C</li><li>Humedad: 20–90 % HR, ±5 %</li><li>Una lectura por segundo como máximo</li></ul></div>
+    <div class="tab-pane fade" id="dht-b"><h3 class="fs-6">Pines y conexión</h3><ul><li>VCC a 5 V</li><li>DATA a D2</li><li>GND a tierra</li><li>LCD: RS=12, E=11, D4–D7=9, 8, 7, 6</li></ul></div>
+    <div class="tab-pane fade" id="dht-c"><pre class="code"><code>#include &lt;LiquidCrystal.h&gt;
+#include &lt;DHT.h&gt;
+
+// CONFIGURACIÓN DEL DHT11
+#define DHTPIN 2
+#define DHTTYPE DHT11
+DHT dht(DHTPIN, DHTTYPE);
+
+// CONFIGURACIÓN DEL LCD (Pines asignados)
+int rs_lcd = 12;
+int e_lcd = 11;
+int d4_lcd = 9;
+int d5_lcd = 8;
+int d6_lcd = 7;
+int d7_lcd = 6;
+
+LiquidCrystal lcd(rs_lcd, e_lcd, d4_lcd, d5_lcd, d6_lcd, d7_lcd);
+
+// MENSAJES PERSONALIZADOS
+String mensaje1 = &quot;3701 el mejor&quot;;
+String mensaje2 = &quot;Clase de programables&quot;;
+
+void setup() {
+  dht.begin();
+  lcd.begin(16, 2);
+
+  lcd.clear();
+  lcd.setCursor(0, 0);
+  lcd.print(&quot;Iniciando...&quot;);
+  delay(2000);
+}
+
+void loop() {
+  // Leer humedad y temperatura utilizando tipo float para mayor precisión
+  float humedad = dht.readHumidity();
+  float temp = dht.readTemperature();
+
+  // Comprobar errores de lectura del sensor
+  if (isnan(humedad) || isnan(temp)) {
+    lcd.clear();
+    lcd.setCursor(0, 0);
+    lcd.print(&quot;Error DHT11&quot;);
+    lcd.setCursor(0, 1);
+    lcd.print(&quot;Revisar sensor&quot;);
+    delay(2000);
+    return;
+  }
+
+  // MOSTRAR TEMPERATURA EN EL LCD
+  lcd.clear();
+  lcd.setCursor(0, 0);
+  lcd.print(&quot;Temperatura:&quot;);
+  lcd.setCursor(12, 0);
+  lcd.print(temp, 0);
+  lcd.print((char)223); // Símbolo de grados (°), código ASCII 223
+  lcd.print(&quot;C&quot;);
+
+  // MOSTRAR HUMEDAD EN EL LCD
+  lcd.setCursor(0, 1);
+  lcd.print(&quot;Humedad:&quot;);
+  lcd.setCursor(9, 1);
+  lcd.print(humedad, 0);
+  lcd.print(&quot; %&quot;);
+
+  delay(3000);
+
+  // DESPLAZAMIENTO MENSAJE 1
+  int tam1 = mensaje1.length();
+  for (int i = 0; i &lt; tam1; i++) {
+    lcd.clear();
+    lcd.setCursor(0, 0);
+    lcd.print(mensaje1.substring(i));
+    delay(300);
+  }
+
+  // DESPLAZAMIENTO MENSAJE 2
+  int tam2 = mensaje2.length();
+  for (int i = 0; i &lt; tam2; i++) {
+    lcd.clear();
+    lcd.setCursor(0, 1);
+    lcd.print(mensaje2.substring(i));
+    delay(300);
+  }
+}</code></pre></div>
+    <div class="tab-pane fade" id="dht-d"><div class="row g-3 mb-3"><div class="col-md-6"><img src="img/sim-16.jpg" class="img-fluid rounded border zoom" alt="Simulación de la práctica 8 con la pantalla LCD sin datos" data-cap="Simulación de la práctica 8 con la pantalla LCD sin datos"></div><div class="col-md-6"><img src="img/sim-17.jpg" class="img-fluid rounded border zoom" alt="Simulación de la práctica 8 con temperatura y humedad en la LCD" data-cap="Simulación de la práctica 8 con temperatura y humedad en la LCD"></div></div>
+     <div class="sim card card-body" data-sim="dht"><h3 class="fs-6">Simulador interactivo (basado en el código; no son lecturas reales)</h3><div class="sim-ui"></div></div></div>
+    <div class="tab-pane fade" id="dht-e"><h3 class="fs-6">Interpretación de los datos</h3><p>La librería DHT devuelve valores float; isnan() valida la lectura y, si falla, la LCD muestra «Error DHT11».</p>
+     <h3 class="fs-6">Mejora propuesta</h3><p>Mostrar sensación térmica y alertas por humedad alta.</p><h3 class="fs-6">Aplicaciones</h3><p>Estaciones meteorológicas, invernaderos, climatización.</p></div>
+   </div></div>
+  <div class="modal-footer"><a class="btn btn-outline-primary me-auto" href="Practica%208.pdf" target="_blank" rel="noopener">Abrir PDF de la práctica 8</a>
+   <button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button></div>
+ </div></div></div>
+<div class="modal fade" id="m-ldr" tabindex="-1" aria-labelledby="t-ldr" aria-hidden="true">
+ <div class="modal-dialog modal-xl modal-dialog-scrollable"><div class="modal-content">
+  <div class="modal-header"><h2 class="modal-title fs-4" id="t-ldr">LDR <small class="text-body-secondary fs-6">· Óptico (analógico) · Práctica 9</small></h2>
+   <button class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+  <div class="modal-body">
+   <ul class="nav nav-tabs mb-3" role="tablist">
+    <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#ldr-a" type="button">Concepto</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#ldr-b" type="button">Conexión</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#ldr-c" type="button">Código</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#ldr-d" type="button">Simulación</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#ldr-e" type="button">Análisis</button></li></ul>
+   <div class="tab-content">
+    <div class="tab-pane fade show active" id="ldr-a"><p>Fotorresistencia: su resistencia disminuye cuando aumenta la luz que recibe.</p><h3 class="fs-6">Características principales</h3><ul><li>Respuesta lenta comparada con un fotodiodo</li><li>Se usa en divisor de voltaje con 10 kΩ</li><li>Lectura 0–1023 en A0</li></ul></div>
+    <div class="tab-pane fade" id="ldr-b"><h3 class="fs-6">Pines y conexión</h3><ul><li>LDR + resistencia de 10 kΩ formando divisor, punto medio a A0</li><li>LED en D13 con 220 Ω a GND</li></ul></div>
+    <div class="tab-pane fade" id="ldr-c"><pre class="code"><code>const int LDR = A0;
+const int LED = 13;
+int valorLuz;
+int limite = 500;
+
+void setup() {
+  pinMode(LED, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  valorLuz = analogRead(LDR);
+  Serial.print(&quot;Valor de luz: &quot;);
+  Serial.println(valorLuz);
+
+  if (valorLuz &lt; limite) {
+    digitalWrite(LED, HIGH);
+  } else {
+    digitalWrite(LED, LOW);
+  }
+  delay(100);
+}</code></pre></div>
+    <div class="tab-pane fade" id="ldr-d"><div class="row g-3 mb-3"><div class="col-md-6"><img src="img/sim-18.jpg" class="img-fluid rounded border zoom" alt="Simulación del circuito de la práctica 9 con el LED apagado" data-cap="Simulación del circuito de la práctica 9 con el LED apagado"></div><div class="col-md-6"><img src="img/sim-19.jpg" class="img-fluid rounded border zoom" alt="Simulación del circuito de la práctica 9 con el LED encendido" data-cap="Simulación del circuito de la práctica 9 con el LED encendido"></div></div>
+     <div class="sim card card-body" data-sim="ldr"><h3 class="fs-6">Simulador interactivo (basado en el código; no son lecturas reales)</h3><div class="sim-ui"></div></div></div>
+    <div class="tab-pane fade" id="ldr-e"><h3 class="fs-6">Interpretación de los datos</h3><p>Si la lectura es menor que el umbral (500) el LED se enciende; si no, se apaga. El monitor serial (9600 baud) muestra el valor de luz.</p>
+     <h3 class="fs-6">Mejora propuesta</h3><p>Agregar histéresis (dos umbrales) y umbral ajustable con potenciómetro.</p><h3 class="fs-6">Aplicaciones</h3><p>Alumbrado automático, cortinas inteligentes, medidores de luz.</p></div>
+   </div></div>
+  <div class="modal-footer"><a class="btn btn-outline-primary me-auto" href="Practica%209.pdf" target="_blank" rel="noopener">Abrir PDF de la práctica 9</a>
+   <button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button></div>
+ </div></div></div>
+<div class="modal fade" id="m-pir" tabindex="-1" aria-labelledby="t-pir" aria-hidden="true">
+ <div class="modal-dialog modal-xl modal-dialog-scrollable"><div class="modal-content">
+  <div class="modal-header"><h2 class="modal-title fs-4" id="t-pir">PIR <small class="text-body-secondary fs-6">· Óptico infrarrojo (digital) · Práctica 10</small></h2>
+   <button class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+  <div class="modal-body">
+   <ul class="nav nav-tabs mb-3" role="tablist">
+    <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#pir-a" type="button">Concepto</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#pir-b" type="button">Conexión</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#pir-c" type="button">Código</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#pir-d" type="button">Simulación</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#pir-e" type="button">Análisis</button></li></ul>
+   <div class="tab-content">
+    <div class="tab-pane fade show active" id="pir-a"><p>Sensor infrarrojo pasivo que detecta cambios en la radiación infrarroja de cuerpos cálidos en movimiento.</p><h3 class="fs-6">Características principales</h3><ul><li>Salida digital: HIGH si hay movimiento</li><li>Alcance típico de 3 a 7 m (módulos como HC-SR501)</li><li>Requiere unos segundos de estabilización al encender</li></ul></div>
+    <div class="tab-pane fade" id="pir-b"><h3 class="fs-6">Pines y conexión</h3><ul><li>VCC a 5 V</li><li>OUT a D2</li><li>GND a tierra</li><li>LED verde D3, LED rojo D4, buzzer D5</li></ul></div>
+    <div class="tab-pane fade" id="pir-c"><pre class="code"><code>const int pir = 2;
+const int ledVerde = 3;
+const int ledRojo = 4;
+const int buzzer = 5;
+
+void setup() {
+  pinMode(pir, INPUT);
+  pinMode(ledVerde, OUTPUT);
+  pinMode(ledRojo, OUTPUT);
+  pinMode(buzzer, OUTPUT);
+}
+
+void loop() {
+  if (digitalRead(pir) == HIGH) {
+    // Movimiento detectado: Enciende verde y buzzer, apaga rojo
+    digitalWrite(ledVerde, HIGH);
+    digitalWrite(ledRojo, LOW);
+    digitalWrite(buzzer, HIGH);
+  } else {
+    // Sin movimiento: Enciende rojo, apaga verde y buzzer
+    digitalWrite(ledVerde, LOW);
+    digitalWrite(ledRojo, HIGH);
+    digitalWrite(buzzer, LOW);
+  }
+}</code></pre></div>
+    <div class="tab-pane fade" id="pir-d"><div class="row g-3 mb-3"><div class="col-md-6"><img src="img/sim-20.jpg" class="img-fluid rounded border zoom" alt="Simulación del detector de movimiento con sensor PIR (primera captura)" data-cap="Simulación del detector de movimiento con sensor PIR (primera captura)"></div><div class="col-md-6"><img src="img/sim-21.jpg" class="img-fluid rounded border zoom" alt="Simulación del detector de movimiento con sensor PIR (segunda captura)" data-cap="Simulación del detector de movimiento con sensor PIR (segunda captura)"></div></div>
+     <div class="sim card card-body" data-sim="pir"><h3 class="fs-6">Simulador interactivo (basado en el código; no son lecturas reales)</h3><div class="sim-ui"></div></div></div>
+    <div class="tab-pane fade" id="pir-e"><h3 class="fs-6">Interpretación de los datos</h3><p>Con movimiento: LED verde y buzzer encendidos y rojo apagado; sin movimiento: LED rojo encendido.</p>
+     <h3 class="fs-6">Mejora propuesta</h3><p>Agregar temporizador de apagado y registro de eventos por serial.</p><h3 class="fs-6">Aplicaciones</h3><p>Alarmas, iluminación por presencia, conteo de personas.</p></div>
+   </div></div>
+  <div class="modal-footer"><a class="btn btn-outline-primary me-auto" href="Practica%2010.pdf" target="_blank" rel="noopener">Abrir PDF de la práctica 10</a>
+   <button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button></div>
+ </div></div></div>
+
+<div class="modal fade" id="m-hc" tabindex="-1" aria-labelledby="t-hc" aria-hidden="true">
+ <div class="modal-dialog modal-xl modal-dialog-scrollable"><div class="modal-content">
+  <div class="modal-header"><h2 class="modal-title fs-4" id="t-hc">HC-SR04 <small class="text-body-secondary fs-6">· Distancia (ultrasónico) · Práctica 11</small></h2><button class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+  <div class="modal-body"><ul class="nav nav-tabs mb-3" role="tablist"><li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#hc-a" type="button">Concepto</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#hc-b" type="button">Pines y conexión</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#hc-c" type="button">Código</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#hc-d" type="button">Simulación</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#hc-e" type="button">Análisis</button></li></ul><div class="tab-content">
+   <div class="tab-pane fade show active" id="hc-a"><p>Sensor que mide distancia emitiendo pulsos de ultrasonido de 40 kHz y midiendo el tiempo que tarda el eco en regresar.</p><h3 class="fs-6">Características principales</h3><ul><li>Rango típico de 2 a 400 cm</li><li>Alimentación de 5 V</li><li>Se dispara con un pulso de 10 µs en Trig; el ancho del pulso en Echo es proporcional a la distancia</li></ul></div>
+   <div class="tab-pane fade" id="hc-b"><h3 class="fs-6">Pines y conexión</h3><ul><li>VCC y GND a +5 V y tierra</li><li>Trig al pin digital 9 y Echo al pin digital 10</li><li>Servomotor en D6, LDR en A0, LEDs en D2 (azul), D3 (rojo) y D4 (verde)</li></ul></div><div class="tab-pane fade" id="hc-c"><pre class="code"><code>#include &lt;Servo.h&gt;
+
+// Definición de pines de sensores y actuadores
+const int trigPin = 9;
+const int echoPin = 10;
+const int pinLDR = A0;
+const int pinServo = 6;
+
+const int ledAzul = 2;
+const int ledRojo = 3;
+const int ledVerde = 4;
+
+// Umbral de luz para detectar condición nocturna (ajustado según Monitor Serie)
+const int umbralNoche = 400;
+
+Servo miServo;
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
+
+  pinMode(ledAzul, OUTPUT);
+  pinMode(ledRojo, OUTPUT);
+  pinMode(ledVerde, OUTPUT);
+
+  miServo.attach(pinServo);
+  miServo.write(0); // Posición inicial: barrera cerrada
+}
+
+void loop() {
+  // 1. Emisión de pulso ultrasónico de 10 microsegundos
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+
+  // 2. Lectura de eco y cálculo de distancia en centímetros
+  long duracion = pulseIn(echoPin, HIGH);
+  int distancia = duracion * 0.034 / 2;
+
+  // 3. Lectura analógica de intensidad lumínica (0 - 1023)
+  int valorLuz = analogRead(pinLDR);
+
+  // Monitoreo en tiempo real por puerto serie
+  Serial.print(&quot;Distancia: &quot;);
+  Serial.print(distancia);
+  Serial.print(&quot; cm | Nivel de Luz: &quot;);
+  Serial.println(valorLuz);
+
+  // 4. Tarea 1: Puerta Automática Nocturna (Distancia &lt; 10 cm Y poca luz)
+  if (distancia &gt; 0 &amp;&amp; distancia &lt; 10 &amp;&amp; valorLuz &lt; umbralNoche) {
+    miServo.write(90);             // Abre barrera/puerta a 90°
+    digitalWrite(ledVerde, HIGH);  // Enciende indicador de acceso
+    digitalWrite(ledRojo, LOW);
+  } else {
+    miServo.write(0);              // Mantiene barrera/puerta cerrada (0°)
+    digitalWrite(ledVerde, LOW);
+    digitalWrite(ledRojo, HIGH);   // Enciende indicador de espera
+  }
+
+  // 5. Tarea 2: Alerta de aproximación (Distancia entre 15 cm y 30 cm)
+  if (distancia &gt;= 15 &amp;&amp; distancia &lt;= 30) {
+    digitalWrite(ledAzul, HIGH);
+    delay(100);
+    digitalWrite(ledAzul, LOW);
+  } else {
+    digitalWrite(ledAzul, LOW);
+  }
+
+  delay(100);
+}</code></pre></div>
+   <div class="tab-pane fade" id="hc-d"><div class="row g-3 mb-3"><div class="col-6 col-md-4"><img src="img/sim-22.jpg" class="img-fluid rounded border zoom" alt="Simulación HC-SR04" data-cap="HC-SR04 · Práctica 11"></div><div class="col-6 col-md-4"><img src="img/sim-23.jpg" class="img-fluid rounded border zoom" alt="Simulación HC-SR04" data-cap="HC-SR04 · Práctica 11"></div><div class="col-6 col-md-4"><img src="img/sim-24.jpg" class="img-fluid rounded border zoom" alt="Simulación HC-SR04" data-cap="HC-SR04 · Práctica 11"></div><div class="col-6 col-md-4"><img src="img/sim-25.jpg" class="img-fluid rounded border zoom" alt="Simulación HC-SR04" data-cap="HC-SR04 · Práctica 11"></div></div><div class="sim card card-body" data-sim="hcsr04"><h3 class="fs-6">Simulador interactivo (no son lecturas reales)</h3><div class="sim-ui"></div></div></div>
+   <div class="tab-pane fade" id="hc-e"><h3 class="fs-6">Interpretación y análisis</h3><p>distancia (cm) = tiempo del eco (µs) × 0.0343 / 2. Prueba A: menos de 10 cm con poca luz abre la barrera a 90° y enciende el LED verde. Prueba B: entre 15 y 30 cm la barrera queda en 0°, con LED rojo y parpadeo del azul. Prueba C: más de 30 cm o mucha luz deja solo el LED rojo.</p><h3 class="fs-6">Mejora propuesta</h3><p>Validar que la distancia sea mayor que 0 y promediar varias mediciones para evitar activaciones falsas.</p><h3 class="fs-6">Aplicaciones</h3><p>Sensores de estacionamiento, barreras automáticas, medición de nivel de líquidos.</p></div>
+  </div></div>
+  <div class="modal-footer"><div class="me-auto d-flex flex-wrap gap-2"><a class="btn btn-outline-primary btn-sm" href="Practica%2011.pdf" target="_blank" rel="noopener">PDF práctica 11</a></div><button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button></div>
+ </div></div></div>
+<div class="modal fade" id="m-soil" tabindex="-1" aria-labelledby="t-soil" aria-hidden="true">
+ <div class="modal-dialog modal-xl modal-dialog-scrollable"><div class="modal-content">
+  <div class="modal-header"><h2 class="modal-title fs-4" id="t-soil">Sensor de humedad de suelo <small class="text-body-secondary fs-6">· Humedad de suelo (analógico) · Práctica 12</small></h2><button class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+  <div class="modal-body"><ul class="nav nav-tabs mb-3" role="tablist"><li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#soil-a" type="button">Concepto</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#soil-b" type="button">Pines y conexión</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#soil-c" type="button">Código</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#soil-d" type="button">Simulación</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#soil-e" type="button">Análisis</button></li></ul><div class="tab-content">
+   <div class="tab-pane fade show active" id="soil-a"><p>Sensor de dos sondas que mide el nivel de humedad del suelo y entrega una señal analógica.</p><h3 class="fs-6">Características principales</h3><ul><li>Salida analógica leída con el ADC (0 a 1023)</li><li>Alimentación de 5 V</li><li>En la práctica se usa un umbral de 700 para cambiar el estado del LED</li></ul></div>
+   <div class="tab-pane fade" id="soil-b"><h3 class="fs-6">Pines y conexión</h3><ul><li>VCC al riel de 5 V y GND al riel de tierra</li><li>SIG al pin analógico A0</li><li>Potenciómetro en A1, servomotor en D9 y LED en D6</li></ul></div><div class="tab-pane fade" id="soil-c"><pre class="code"><code>#include &lt;Servo.h&gt;
+
+// Declaración de objetos
+Servo miServo;
+
+// Definición de pines
+const int pinSensorHumedad = A0;   // Entrada analógica sensor de humedad
+const int pinPotenciometro = A1;   // Entrada analógica potenciómetro
+const int pinLED = 6;              // Pin digital / PWM para LED indicador
+const int pinServo = 9;            // Salida PWM para servomotor
+
+// Umbral de activación para el modo de encendido/apagado
+const int umbralHumedad = 500;     // Cambiar a 700 para el Reto 2
+
+void setup() {
+  pinMode(pinLED, OUTPUT);
+  miServo.attach(pinServo);
+  Serial.begin(9600);
+}
+
+void loop() {
+  // 1. Lectura de entradas analógicas (rango 0 a 1023)
+  int lectHumedad = analogRead(pinSensorHumedad);
+  int lectPot = analogRead(pinPotenciometro);
+
+  // 2. Escalamiento del potenciómetro a grados del servomotor (0 a 180)
+  int angulo = map(lectPot, 0, 1023, 0, 180);
+  miServo.write(angulo);
+
+  // 3. Control del LED (descomentar SOLO el bloque que corresponda a la prueba)
+
+  // --- Modo A: Umbral binario (práctica base / Reto 2 con umbralHumedad = 700) ---
+  if (lectHumedad &gt;= umbralHumedad) {
+    digitalWrite(pinLED, HIGH);
+  } else {
+    digitalWrite(pinLED, LOW);
+  }
+
+  // --- Modo B: Brillo gradual proporcional (Reto 1 con analogWrite) ---
+  // int brilloLED = map(lectHumedad, 0, 1023, 0, 255);
+  // analogWrite(pinLED, brilloLED);
+
+  // 4. Envío de datos al Monitor en serie
+  Serial.print(&quot;Humedad: &quot;);
+  Serial.print(lectHumedad);
+  Serial.print(&quot; | Potenciometro: &quot;);
+  Serial.print(lectPot);
+  Serial.print(&quot; -&gt; Angulo Servo: &quot;);
+  Serial.println(angulo);
+
+  delay(20);
+}</code></pre></div>
+   <div class="tab-pane fade" id="soil-d"><div class="row g-3 mb-3"><div class="col-6 col-md-4"><img src="img/sim-26.jpg" class="img-fluid rounded border zoom" alt="Simulación Sensor de humedad de suelo" data-cap="Sensor de humedad de suelo · Práctica 12"></div><div class="col-6 col-md-4"><img src="img/sim-27.jpg" class="img-fluid rounded border zoom" alt="Simulación Sensor de humedad de suelo" data-cap="Sensor de humedad de suelo · Práctica 12"></div></div></div>
+   <div class="tab-pane fade" id="soil-e"><h3 class="fs-6">Interpretación y análisis</h3><p>Cuando la lectura cruza el umbral de 700 cambia el estado del LED (alerta discreta). Con analogWrite() el brillo también puede variar de forma proporcional usando map(humedad, 0, 1023, 0, 255).</p><h3 class="fs-6">Mejora propuesta</h3><p>Calibrar el umbral con el Monitor en serie según el tipo de suelo.</p><h3 class="fs-6">Aplicaciones</h3><p>Riego automático, invernaderos, jardinería inteligente.</p></div>
+  </div></div>
+  <div class="modal-footer"><div class="me-auto d-flex flex-wrap gap-2"><a class="btn btn-outline-primary btn-sm" href="Practica%2012.pdf" target="_blank" rel="noopener">PDF práctica 12</a></div><button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button></div>
+ </div></div></div>
+<div class="modal fade" id="m-rele" tabindex="-1" aria-labelledby="t-rele" aria-hidden="true">
+ <div class="modal-dialog modal-xl modal-dialog-scrollable"><div class="modal-content">
+  <div class="modal-header"><h2 class="modal-title fs-4" id="t-rele">Relé electromecánico <small class="text-body-secondary fs-6">· Interfaz de potencia · Prácticas 2 y 3</small></h2><button class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+  <div class="modal-body"><ul class="nav nav-tabs mb-3" role="tablist"><li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#rele-a" type="button">Concepto</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#rele-b" type="button">Conexión</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#rele-d" type="button">Simulación</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#rele-e" type="button">Análisis</button></li></ul><div class="tab-content">
+   <div class="tab-pane fade show active" id="rele-a"><p>Interruptor accionado eléctricamente: una bobina de 5 V mueve un contacto (COM–NO o COM–NC) y aísla el circuito de control del de salida.</p><h3 class="fs-6">Características principales</h3><ul><li>Bobina de 5 V</li><li>Contactos COM, NO y NC</li><li>Separa el circuito de control del de la carga</li></ul></div>
+   <div class="tab-pane fade" id="rele-b"><h3 class="fs-6">Conexión</h3><ul><li>Control: fuente → interruptor → bobina → retorno</li><li>Salida: fuente → COM → NO → buzzer (o motores) → retorno</li></ul></div>
+   <div class="tab-pane fade" id="rele-d"><div class="row g-3 mb-3"><div class="col-6 col-md-4"><img src="img/sim-03.jpg" class="img-fluid rounded border zoom" alt="Simulación Relé electromecánico" data-cap="Relé electromecánico · Prácticas 2 y 3"></div><div class="col-6 col-md-4"><img src="img/sim-04.jpg" class="img-fluid rounded border zoom" alt="Simulación Relé electromecánico" data-cap="Relé electromecánico · Prácticas 2 y 3"></div><div class="col-6 col-md-4"><img src="img/sim-05.jpg" class="img-fluid rounded border zoom" alt="Simulación Relé electromecánico" data-cap="Relé electromecánico · Prácticas 2 y 3"></div><div class="col-6 col-md-4"><img src="img/sim-06.jpg" class="img-fluid rounded border zoom" alt="Simulación Relé electromecánico" data-cap="Relé electromecánico · Prácticas 2 y 3"></div></div></div>
+   <div class="tab-pane fade" id="rele-e"><h3 class="fs-6">Interpretación y análisis</h3><p>Con la bobina sin energía el contacto COM–NO está abierto y la carga no recibe alimentación; al cerrar el interruptor la bobina se energiza, el contacto cambia y la carga se activa.</p><h3 class="fs-6">Mejora propuesta</h3><p>Agregar un diodo de protección en la bobina cuando se controla desde un microcontrolador.</p><h3 class="fs-6">Aplicaciones</h3><p>Control de motores, lámparas, electrodomésticos y sistemas de seguridad.</p></div>
+  </div></div>
+  <div class="modal-footer"><div class="me-auto d-flex flex-wrap gap-2"><a class="btn btn-outline-primary btn-sm" href="Practica%202.pdf" target="_blank" rel="noopener">PDF práctica 2</a><a class="btn btn-outline-primary btn-sm" href="Practica%203.pdf" target="_blank" rel="noopener">PDF práctica 3</a></div><button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button></div>
+ </div></div></div>
+<div class="modal fade" id="m-buzzer" tabindex="-1" aria-labelledby="t-buzzer" aria-hidden="true">
+ <div class="modal-dialog modal-xl modal-dialog-scrollable"><div class="modal-content">
+  <div class="modal-header"><h2 class="modal-title fs-4" id="t-buzzer">Buzzer <small class="text-body-secondary fs-6">· Sonoro · Prácticas 2 y 10</small></h2><button class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+  <div class="modal-body"><ul class="nav nav-tabs mb-3" role="tablist"><li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#buzzer-a" type="button">Concepto</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#buzzer-b" type="button">Conexión</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#buzzer-d" type="button">Simulación</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#buzzer-e" type="button">Análisis</button></li></ul><div class="tab-content">
+   <div class="tab-pane fade show active" id="buzzer-a"><p>Transductor que convierte una señal eléctrica en sonido.</p><h3 class="fs-6">Características principales</h3><ul><li>Alimentación de 5 V en las prácticas</li><li>Se activa mediante un relé (práctica 2) o una salida digital (práctica 10)</li></ul></div>
+   <div class="tab-pane fade" id="buzzer-b"><h3 class="fs-6">Conexión</h3><ul><li>Práctica 2: alimentado por el contacto NO del relé</li><li>Práctica 10: pin digital D5 del Arduino</li></ul></div>
+   <div class="tab-pane fade" id="buzzer-d"><div class="row g-3 mb-3"><div class="col-6 col-md-4"><img src="img/sim-04.jpg" class="img-fluid rounded border zoom" alt="Simulación Buzzer" data-cap="Buzzer · Prácticas 2 y 10"></div><div class="col-6 col-md-4"><img src="img/sim-21.jpg" class="img-fluid rounded border zoom" alt="Simulación Buzzer" data-cap="Buzzer · Prácticas 2 y 10"></div></div></div>
+   <div class="tab-pane fade" id="buzzer-e"><h3 class="fs-6">Interpretación y análisis</h3><p>Suena cuando recibe alimentación: en la práctica 2 al activar el relé y en la 10 cuando el sensor PIR detecta movimiento.</p><h3 class="fs-6">Mejora propuesta</h3><p>Usar tone() para generar tonos distintos según el tipo de alerta.</p><h3 class="fs-6">Aplicaciones</h3><p>Alarmas, avisos de seguridad y temporizadores.</p></div>
+  </div></div>
+  <div class="modal-footer"><div class="me-auto d-flex flex-wrap gap-2"><a class="btn btn-outline-primary btn-sm" href="Practica%202.pdf" target="_blank" rel="noopener">PDF práctica 2</a><a class="btn btn-outline-primary btn-sm" href="Practica%2010.pdf" target="_blank" rel="noopener">PDF práctica 10</a></div><button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button></div>
+ </div></div></div>
+<div class="modal fade" id="m-motor" tabindex="-1" aria-labelledby="t-motor" aria-hidden="true">
+ <div class="modal-dialog modal-xl modal-dialog-scrollable"><div class="modal-content">
+  <div class="modal-header"><h2 class="modal-title fs-4" id="t-motor">Motor de corriente directa <small class="text-body-secondary fs-6">· Movimiento (DC) · Práctica 3</small></h2><button class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+  <div class="modal-body"><ul class="nav nav-tabs mb-3" role="tablist"><li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#motor-a" type="button">Concepto</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#motor-b" type="button">Conexión</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#motor-d" type="button">Simulación</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#motor-e" type="button">Análisis</button></li></ul><div class="tab-content">
+   <div class="tab-pane fade show active" id="motor-a"><p>Convierte energía eléctrica en giro. Consume más corriente que un LED, por eso se conecta mediante un relé.</p><h3 class="fs-6">Características principales</h3><ul><li>Se utilizaron 2 motores DC</li><li>Alimentados a través del contacto del relé</li><li>Giran cuando la bobina se energiza</li></ul></div>
+   <div class="tab-pane fade" id="motor-b"><h3 class="fs-6">Conexión</h3><ul><li>Fuente → contacto del relé → motor izquierdo → motor derecho → retorno</li></ul></div>
+   <div class="tab-pane fade" id="motor-d"><div class="row g-3 mb-3"><div class="col-6 col-md-4"><img src="img/sim-05.jpg" class="img-fluid rounded border zoom" alt="Simulación Motor de corriente directa" data-cap="Motor de corriente directa · Práctica 3"></div><div class="col-6 col-md-4"><img src="img/sim-06.jpg" class="img-fluid rounded border zoom" alt="Simulación Motor de corriente directa" data-cap="Motor de corriente directa · Práctica 3"></div><div class="col-6 col-md-4"><img src="img/sim-07.jpg" class="img-fluid rounded border zoom" alt="Simulación Motor de corriente directa" data-cap="Motor de corriente directa · Práctica 3"></div></div></div>
+   <div class="tab-pane fade" id="motor-e"><h3 class="fs-6">Interpretación y análisis</h3><p>Con el relé en reposo los motores permanecen detenidos; al energizar la bobina reciben alimentación y giran.</p><h3 class="fs-6">Mejora propuesta</h3><p>Proteger con un diodo contra los picos de voltaje que generan las cargas inductivas.</p><h3 class="fs-6">Aplicaciones</h3><p>Robots, ventiladores, bombas y transportadores.</p></div>
+  </div></div>
+  <div class="modal-footer"><div class="me-auto d-flex flex-wrap gap-2"><a class="btn btn-outline-primary btn-sm" href="Practica%203.pdf" target="_blank" rel="noopener">PDF práctica 3</a></div><button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button></div>
+ </div></div></div>
+<div class="modal fade" id="m-servo" tabindex="-1" aria-labelledby="t-servo" aria-hidden="true">
+ <div class="modal-dialog modal-xl modal-dialog-scrollable"><div class="modal-content">
+  <div class="modal-header"><h2 class="modal-title fs-4" id="t-servo">Servomotor <small class="text-body-secondary fs-6">· Posición (PWM) · Prácticas 11 y 12</small></h2><button class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+  <div class="modal-body"><ul class="nav nav-tabs mb-3" role="tablist"><li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#servo-a" type="button">Concepto</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#servo-b" type="button">Conexión</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#servo-d" type="button">Simulación</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#servo-e" type="button">Análisis</button></li></ul><div class="tab-content">
+   <div class="tab-pane fade show active" id="servo-a"><p>Actuador que gira a un ángulo (0° a 180°) según el ancho de un pulso PWM de 50 Hz.</p><h3 class="fs-6">Características principales</h3><ul><li>Se controla con la librería Servo (attach y write)</li><li>Pulso de aproximadamente 1 a 2 ms cada 20 ms</li><li>Alimentación de 5 V</li></ul></div>
+   <div class="tab-pane fade" id="servo-b"><h3 class="fs-6">Conexión</h3><ul><li>Marrón: GND</li><li>Rojo: +5 V</li><li>Señal: D6 en la práctica 11 y D9 en la práctica 12</li></ul></div>
+   <div class="tab-pane fade" id="servo-d"><div class="row g-3 mb-3"><div class="col-6 col-md-4"><img src="img/sim-23.jpg" class="img-fluid rounded border zoom" alt="Simulación Servomotor" data-cap="Servomotor · Prácticas 11 y 12"></div><div class="col-6 col-md-4"><img src="img/sim-27.jpg" class="img-fluid rounded border zoom" alt="Simulación Servomotor" data-cap="Servomotor · Prácticas 11 y 12"></div></div><div class="sim card card-body" data-sim="servo"><h3 class="fs-6">Simulador interactivo (no son lecturas reales)</h3><div class="sim-ui"></div></div></div>
+   <div class="tab-pane fade" id="servo-e"><h3 class="fs-6">Interpretación y análisis</h3><p>En la práctica 11 gira a 90° para abrir la barrera y vuelve a 0° en reposo; en la 12 el potenciómetro (0–1023) se escala con map() a 0°–180°.</p><h3 class="fs-6">Mejora propuesta</h3><p>Mover el servo de forma gradual con un ciclo for para evitar movimientos bruscos.</p><h3 class="fs-6">Aplicaciones</h3><p>Barreras, brazos robóticos, cerraduras y timones.</p></div>
+  </div></div>
+  <div class="modal-footer"><div class="me-auto d-flex flex-wrap gap-2"><a class="btn btn-outline-primary btn-sm" href="Practica%2011.pdf" target="_blank" rel="noopener">PDF práctica 11</a><a class="btn btn-outline-primary btn-sm" href="Practica%2012.pdf" target="_blank" rel="noopener">PDF práctica 12</a></div><button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button></div>
+ </div></div></div>
+<div class="modal fade" id="m-led" tabindex="-1" aria-labelledby="t-led" aria-hidden="true">
+ <div class="modal-dialog modal-xl modal-dialog-scrollable"><div class="modal-content">
+  <div class="modal-header"><h2 class="modal-title fs-4" id="t-led">LED y secuenciador NE555 + CD4017 <small class="text-body-secondary fs-6">· Indicador luminoso · Prácticas 1 y 13</small></h2><button class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+  <div class="modal-body"><ul class="nav nav-tabs mb-3" role="tablist"><li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#led-a" type="button">Concepto</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#led-b" type="button">Conexión</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#led-d" type="button">Simulación</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#led-e" type="button">Análisis</button></li></ul><div class="tab-content">
+   <div class="tab-pane fade show active" id="led-a"><p>El LED emite luz con corriente directa y necesita una resistencia limitadora de 220 Ω. Con el temporizador NE555 y el contador CD4017 forma un secuenciador de luces.</p><h3 class="fs-6">Características principales</h3><ul><li>El NE555 en modo astable genera los pulsos de reloj</li><li>El CD4017 activa una salida (Q0 a Q9) por cada pulso</li><li>El potenciómetro RV1 ajusta la velocidad</li></ul></div>
+   <div class="tab-pane fade" id="led-b"><h3 class="fs-6">Conexión</h3><ul><li>NE555 pin 3 (salida) al pin 14 (CLK) del CD4017</li><li>LED 1 a LED 5 en Q0 a Q4 (pines 3, 2, 4, 7 y 10) con 220 Ω</li><li>Pines 13 (E) y 15 (MR) del CD4017 a GND; pin 4 (RESET) del NE555 a +5 V</li></ul></div>
+   <div class="tab-pane fade" id="led-d"><div class="row g-3 mb-3"><div class="col-6 col-md-4"><img src="img/sim-01.jpg" class="img-fluid rounded border zoom" alt="Simulación LED y secuenciador NE555 + CD4017" data-cap="LED y secuenciador NE555 + CD4017 · Prácticas 1 y 13"></div><div class="col-6 col-md-4"><img src="img/sim-02.jpg" class="img-fluid rounded border zoom" alt="Simulación LED y secuenciador NE555 + CD4017" data-cap="LED y secuenciador NE555 + CD4017 · Prácticas 1 y 13"></div><div class="col-6 col-md-4"><img src="img/sim-28.jpg" class="img-fluid rounded border zoom" alt="Simulación LED y secuenciador NE555 + CD4017" data-cap="LED y secuenciador NE555 + CD4017 · Prácticas 1 y 13"></div></div></div>
+   <div class="tab-pane fade" id="led-e"><h3 class="fs-6">Interpretación y análisis</h3><p>Cada pulso del NE555 avanza el contador y enciende el siguiente LED; al mover el potenciómetro cambia la frecuencia y, con ella, la velocidad de la secuencia.</p><h3 class="fs-6">Mejora propuesta</h3><p>Usar una salida posterior (por ejemplo Q5) para reiniciar el contador y acortar la secuencia.</p><h3 class="fs-6">Aplicaciones</h3><p>Luces de aviso, rótulos y efectos decorativos.</p></div>
+  </div></div>
+  <div class="modal-footer"><div class="me-auto d-flex flex-wrap gap-2"><a class="btn btn-outline-primary btn-sm" href="Practica%201.pdf" target="_blank" rel="noopener">PDF práctica 1</a><a class="btn btn-outline-primary btn-sm" href="Practica%2013.pdf" target="_blank" rel="noopener">PDF práctica 13</a></div><button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button></div>
+ </div></div></div>
+<div class="modal fade" id="m-arduino" tabindex="-1" aria-labelledby="t-arduino" aria-hidden="true">
+ <div class="modal-dialog modal-xl modal-dialog-scrollable"><div class="modal-content">
+  <div class="modal-header"><h2 class="modal-title fs-4" id="t-arduino">Arduino Uno (ATmega328P) <small class="text-body-secondary fs-6">· Familia AVR · 8 bits · Prácticas 5 a 12</small></h2><button class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+  <div class="modal-body"><ul class="nav nav-tabs mb-3" role="tablist"><li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#arduino-a" type="button">Concepto</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#arduino-b" type="button">Uso en las prácticas</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#arduino-c" type="button">Código</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#arduino-d" type="button">Simulación</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#arduino-e" type="button">Análisis</button></li></ul><div class="tab-content">
+   <div class="tab-pane fade show active" id="arduino-a"><p>Placa de desarrollo con el microcontrolador ATmega328P (familia AVR de 8 bits), programada en C++ con el IDE de Arduino.</p><h3 class="fs-6">Características principales</h3><ul><li>Reloj de 16 MHz</li><li>14 pines digitales (6 con PWM) y 6 entradas analógicas</li><li>ADC de 10 bits (0 a 1023)</li><li>32 KB de memoria flash y 2 KB de SRAM</li></ul></div>
+   <div class="tab-pane fade" id="arduino-b"><h3 class="fs-6">Uso en las prácticas</h3><ul><li>Práctica 5: pulsador en el pin 8 y LED en el pin 7</li><li>Prácticas 6 a 10 y 12: sensores en entradas analógicas o digitales</li><li>Prácticas 11 y 12: servomotor y LEDs en pines digitales</li></ul></div><div class="tab-pane fade" id="arduino-c"><pre class="code"><code>#include &lt;Servo.h&gt;
+
+// Declaración de objetos
+Servo miServo;
+
+// Definición de pines
+const int pinSensorHumedad = A0;   // Entrada analógica sensor de humedad
+const int pinPotenciometro = A1;   // Entrada analógica potenciómetro
+const int pinLED = 6;              // Pin digital / PWM para LED indicador
+const int pinServo = 9;            // Salida PWM para servomotor
+
+// Umbral de activación para el modo de encendido/apagado
+const int umbralHumedad = 500;     // Cambiar a 700 para el Reto 2
+
+void setup() {
+  pinMode(pinLED, OUTPUT);
+  miServo.attach(pinServo);
+  Serial.begin(9600);
+}
+
+void loop() {
+  // 1. Lectura de entradas analógicas (rango 0 a 1023)
+  int lectHumedad = analogRead(pinSensorHumedad);
+  int lectPot = analogRead(pinPotenciometro);
+
+  // 2. Escalamiento del potenciómetro a grados del servomotor (0 a 180)
+  int angulo = map(lectPot, 0, 1023, 0, 180);
+  miServo.write(angulo);
+
+  // 3. Control del LED (descomentar SOLO el bloque que corresponda a la prueba)
+
+  // --- Modo A: Umbral binario (práctica base / Reto 2 con umbralHumedad = 700) ---
+  if (lectHumedad &gt;= umbralHumedad) {
+    digitalWrite(pinLED, HIGH);
+  } else {
+    digitalWrite(pinLED, LOW);
+  }
+
+  // --- Modo B: Brillo gradual proporcional (Reto 1 con analogWrite) ---
+  // int brilloLED = map(lectHumedad, 0, 1023, 0, 255);
+  // analogWrite(pinLED, brilloLED);
+
+  // 4. Envío de datos al Monitor en serie
+  Serial.print(&quot;Humedad: &quot;);
+  Serial.print(lectHumedad);
+  Serial.print(&quot; | Potenciometro: &quot;);
+  Serial.print(lectPot);
+  Serial.print(&quot; -&gt; Angulo Servo: &quot;);
+  Serial.println(angulo);
+
+  delay(20);
+}</code></pre></div>
+   <div class="tab-pane fade" id="arduino-d"><div class="row g-3 mb-3"><div class="col-6 col-md-4"><img src="img/sim-11.jpg" class="img-fluid rounded border zoom" alt="Simulación Arduino Uno (ATmega328P)" data-cap="Arduino Uno (ATmega328P) · Prácticas 5 a 12"></div><div class="col-6 col-md-4"><img src="img/sim-22.jpg" class="img-fluid rounded border zoom" alt="Simulación Arduino Uno (ATmega328P)" data-cap="Arduino Uno (ATmega328P) · Prácticas 5 a 12"></div></div></div>
+   <div class="tab-pane fade" id="arduino-e"><h3 class="fs-6">Interpretación y análisis</h3><p>Un programa tiene setup() (se ejecuta una vez) y loop() (se repite). Se usan pinMode(), digitalRead(), digitalWrite(), analogRead(), analogWrite() (PWM) y Serial.</p><h3 class="fs-6">Mejora propuesta</h3><p>Usar interrupciones en lugar de sondeo continuo para leer pulsadores.</p><h3 class="fs-6">Aplicaciones</h3><p>Prototipos, robótica, domótica e instrumentación.</p></div>
+  </div></div>
+  <div class="modal-footer"><div class="me-auto d-flex flex-wrap gap-2"><a class="btn btn-outline-primary btn-sm" href="Practica%205.pdf" target="_blank" rel="noopener">PDF práctica 5</a><a class="btn btn-outline-primary btn-sm" href="Practica%2011.pdf" target="_blank" rel="noopener">PDF práctica 11</a><a class="btn btn-outline-primary btn-sm" href="Practica%2012.pdf" target="_blank" rel="noopener">PDF práctica 12</a></div><button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button></div>
+ </div></div></div>
+<div class="modal fade" id="m-pic876" tabindex="-1" aria-labelledby="t-pic876" aria-hidden="true">
+ <div class="modal-dialog modal-xl modal-dialog-scrollable"><div class="modal-content">
+  <div class="modal-header"><h2 class="modal-title fs-4" id="t-pic876">PIC16F876 <small class="text-body-secondary fs-6">· Familia PIC · 8 bits · Práctica 14</small></h2><button class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+  <div class="modal-body"><ul class="nav nav-tabs mb-3" role="tablist"><li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#pic876-a" type="button">Concepto</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#pic876-b" type="button">Pines y conexión</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#pic876-c" type="button">Código</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#pic876-d" type="button">Simulación</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#pic876-e" type="button">Análisis</button></li></ul><div class="tab-content">
+   <div class="tab-pane fade show active" id="pic876-a"><p>Microcontrolador de 8 bits y 28 pines de la familia PIC16 de Microchip, programado en C con MPLAB X IDE y el compilador XC8.</p><h3 class="fs-6">Características principales</h3><ul><li>Puertos A, B y C</li><li>ADC de 10 bits</li><li>Reloj de 4 MHz en la práctica (admite hasta 20 MHz)</li></ul></div>
+   <div class="tab-pane fade" id="pic876-b"><h3 class="fs-6">Pines y conexión</h3><ul><li>RB0 con resistencia de 220 Ω al ánodo del LED (cátodo a GND)</li><li>MCLR con pull-up a +5 V en un montaje físico</li><li>Cristal de 4 MHz en un montaje físico (en SimulIDE se configura en las propiedades)</li></ul></div><div class="tab-pane fade" id="pic876-c"><pre class="code"><code>// Configuración de bits para PIC16F876 con cristal externo XT de 4 MHz
+#pragma config FOSC = XT        // Oscilador externo XT
+#pragma config WDTE = OFF       // Watchdog Timer deshabilitado
+#pragma config PWRTE = ON       // Power-up Timer habilitado
+#pragma config BOREN = ON       // Brown-out Reset habilitado
+#pragma config LVP = OFF        // Low-Voltage Programming deshabilitado
+#pragma config CPD = OFF        // Protección de datos EEPROM deshabilitada
+#pragma config WRT = OFF        // Protección de escritura deshabilitada
+#pragma config CP = OFF         // Protección de código deshabilitada
+
+#define _XTAL_FREQ 4000000      // Frecuencia del reloj en Hz (4 MHz)
+
+#include &lt;xc.h&gt;
+
+void main(void) {
+    TRISBbits.TRISB0 = 0;       // Configura RB0 como salida digital
+    PORTBbits.RB0 = 0;      // Inicia RB0 en estado bajo (0 V)
+
+    while (1) {
+        PORTBbits.RB0 = 1;  // Enciende el LED en RB0
+        __delay_ms(500);    // Espera 500 ms
+        PORTBbits.RB0 = 0;  // Apaga el LED en RB0
+        __delay_ms(500);    // Espera 500 ms
+    }
+}</code></pre></div>
+   <div class="tab-pane fade" id="pic876-d"><div class="row g-3 mb-3"><div class="col-6 col-md-4"><img src="img/sim-29.jpg" class="img-fluid rounded border zoom" alt="Simulación PIC16F876" data-cap="PIC16F876 · Práctica 14"></div><div class="col-6 col-md-4"><img src="img/sim-30.jpg" class="img-fluid rounded border zoom" alt="Simulación PIC16F876" data-cap="PIC16F876 · Práctica 14"></div></div></div>
+   <div class="tab-pane fade" id="pic876-e"><h3 class="fs-6">Interpretación y análisis</h3><p>TRISB configura RB0 como salida y PORTB lo enciende y apaga cada 500 ms con __delay_ms(). La constante _XTAL_FREQ debe coincidir con la frecuencia configurada en SimulIDE.</p><h3 class="fs-6">Mejora propuesta</h3><p>Usar un temporizador (Timer0) en lugar de retardos que bloquean el programa.</p><h3 class="fs-6">Aplicaciones</h3><p>Control embebido, temporizadores y electrodomésticos.</p></div>
+  </div></div>
+  <div class="modal-footer"><div class="me-auto d-flex flex-wrap gap-2"><a class="btn btn-outline-primary btn-sm" href="Practica%2014.pdf" target="_blank" rel="noopener">PDF práctica 14</a></div><button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button></div>
+ </div></div></div>
+<div class="modal fade" id="m-pic84" tabindex="-1" aria-labelledby="t-pic84" aria-hidden="true">
+ <div class="modal-dialog modal-xl modal-dialog-scrollable"><div class="modal-content">
+  <div class="modal-header"><h2 class="modal-title fs-4" id="t-pic84">PIC16F84 <small class="text-body-secondary fs-6">· Familia PIC · 8 bits · Práctica 15</small></h2><button class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+  <div class="modal-body"><ul class="nav nav-tabs mb-3" role="tablist"><li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#pic84-a" type="button">Concepto</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#pic84-b" type="button">Pines y conexión</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#pic84-c" type="button">Código</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#pic84-d" type="button">Simulación</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#pic84-e" type="button">Análisis</button></li></ul><div class="tab-content">
+   <div class="tab-pane fade show active" id="pic84-a"><p>Microcontrolador PIC16 de 18 pines con puertos A (5 bits) y B (8 bits). No tiene ADC: solo entradas y salidas digitales.</p><h3 class="fs-6">Características principales</h3><ul><li>18 pines: RA0–RA4 y RB0–RB7</li><li>Sin convertidor analógico-digital</li><li>Reloj de 4 MHz en la práctica</li></ul></div>
+   <div class="tab-pane fade" id="pic84-b"><h3 class="fs-6">Pines y conexión</h3><ul><li>RB0 a RB3: LEDs verde, amarillo, rojo y peatonal (220 Ω)</li><li>RA0: pulsador con resistencia de 10 kΩ a GND</li><li>MCLR a +5 V mediante 10 kΩ; VDD a +5 V y VSS a GND</li></ul></div><div class="tab-pane fade" id="pic84-c"><pre class="code"><code>#include &lt;xc.h&gt;
+
+#define _XTAL_FREQ 4000000
+
+// Bits de configuración para oscilador XT (4 MHz), sin Watchdog, con Power-up Timer
+#pragma config FOSC = XT
+#pragma config WDTE = OFF
+#pragma config PWRTE = ON
+#pragma config CP = OFF
+
+// Salidas del semáforo en Puerto B
+#define VERDE    RB0
+#define AMARILLO RB1
+#define ROJO     RB2
+#define PEATON   RB3
+
+// Entrada del pulsador peatonal en Puerto A
+#define BOTON    RA0
+
+unsigned char solicitud = 0;
+
+void revisarBoton(void) {
+    if (BOTON == 1) {
+        __delay_ms(30);       // Retardo antirrebote
+        if (BOTON == 1) {
+            solicitud = 1;    // Registra solicitud pendiente
+        }
+    }
+}
+
+void esperar(unsigned char segundos) {
+    unsigned char i, j;
+    for (i = 0; i &lt; segundos; i++) {
+        for (j = 0; j &lt; 10; j++) {
+            revisarBoton();   // Sondea el botón cada ~100 ms
+            __delay_ms(100);
+        }
+    }
+}
+
+void main(void) {
+    TRISA = 0b00001;          // RA0 como entrada (1), resto como salida (0)
+    TRISB = 0b00000000;       // RB0..RB7 configurados como salida (0)
+
+    PORTA = 0x00;
+    PORTB = 0x00;
+
+    while (1) {
+        // FASE 1: VERDE (5 segundos)
+        VERDE = 1;
+        AMARILLO = 0;
+        ROJO = 0;
+        PEATON = 0;
+        esperar(5);
+
+        // FASE 2: AMARILLO (2 segundos)
+        VERDE = 0;
+        AMARILLO = 1;
+        esperar(2);
+
+        // FASE 3: ROJO (atención de cruce peatonal si hubo solicitud)
+        AMARILLO = 0;
+        ROJO = 1;
+
+        if (solicitud == 1) {
+            PEATON = 1;       // Enciende cruce peatonal junto con ROJO
+            esperar(5);       // Espera 5 segundos de cruce
+            PEATON = 0;
+            solicitud = 0;    // Limpia la solicitud atendida
+        } else {
+            esperar(3);       // Espera estándar de 3 segundos en rojo
+        }
+
+        ROJO = 0;
+    }
+}</code></pre></div>
+   <div class="tab-pane fade" id="pic84-d"><div class="row g-3 mb-3"><div class="col-6 col-md-4"><img src="img/sim-31.jpg" class="img-fluid rounded border zoom" alt="Simulación PIC16F84" data-cap="PIC16F84 · Práctica 15"></div><div class="col-6 col-md-4"><img src="img/sim-32.jpg" class="img-fluid rounded border zoom" alt="Simulación PIC16F84" data-cap="PIC16F84 · Práctica 15"></div><div class="col-6 col-md-4"><img src="img/sim-33.jpg" class="img-fluid rounded border zoom" alt="Simulación PIC16F84" data-cap="PIC16F84 · Práctica 15"></div><div class="col-6 col-md-4"><img src="img/sim-35.jpg" class="img-fluid rounded border zoom" alt="Simulación PIC16F84" data-cap="PIC16F84 · Práctica 15"></div></div></div>
+   <div class="tab-pane fade" id="pic84-e"><h3 class="fs-6">Interpretación y análisis</h3><p>El semáforo recorre verde (~5 s), amarillo (~2 s) y rojo (~3 s). Si se pulsó RA0 (con antirrebote), en la fase roja se enciende además el LED peatonal durante 5 s.</p><h3 class="fs-6">Mejora propuesta</h3><p>Usar la interrupción externa del PIC para detectar el botón.</p><h3 class="fs-6">Aplicaciones</h3><p>Control de tráfico y máquinas de estados.</p></div>
+  </div></div>
+  <div class="modal-footer"><div class="me-auto d-flex flex-wrap gap-2"><a class="btn btn-outline-primary btn-sm" href="Practica%2015.pdf" target="_blank" rel="noopener">PDF práctica 15</a></div><button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button></div>
+ </div></div></div>
+<div class="modal fade" id="m-prog" tabindex="-1" aria-labelledby="t-prog" aria-hidden="true">
+ <div class="modal-dialog modal-xl modal-dialog-scrollable"><div class="modal-content">
+  <div class="modal-header"><h2 class="modal-title fs-4" id="t-prog">Programación de microcontroladores <small class="text-body-secondary fs-6">· Herramientas y flujo · Prácticas 5, 14 y 15</small></h2><button class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+  <div class="modal-body"><ul class="nav nav-tabs mb-3" role="tablist"><li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#prog-a" type="button">Concepto</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#prog-b" type="button">Flujo de trabajo</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#prog-d" type="button">Simulación</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#prog-e" type="button">Análisis</button></li></ul><div class="tab-content">
+   <div class="tab-pane fade show active" id="prog-a"><p>Escribir un programa, compilarlo a código máquina (.hex) y cargarlo o simularlo en el microcontrolador.</p><h3 class="fs-6">Características principales</h3><ul><li>Arduino IDE: C++ con setup() y loop()</li><li>MPLAB X IDE + XC8: C con registros TRIS y PORT</li><li>El archivo .hex se carga en SimulIDE o Proteus</li><li>Técnicas básicas: antirrebote, sondeo y retardos</li></ul></div>
+   <div class="tab-pane fade" id="prog-b"><h3 class="fs-6">Flujo de trabajo</h3><ul><li>Escribir el código</li><li>Compilar y generar el .hex (o cargar desde el Arduino IDE)</li><li>Cargar el firmware en el simulador</li><li>Probar el circuito y registrar resultados</li></ul></div>
+   <div class="tab-pane fade" id="prog-d"><div class="row g-3 mb-3"><div class="col-6 col-md-4"><img src="img/sim-29.jpg" class="img-fluid rounded border zoom" alt="Simulación Programación de microcontroladores" data-cap="Programación de microcontroladores · Prácticas 5, 14 y 15"></div><div class="col-6 col-md-4"><img src="img/sim-30.jpg" class="img-fluid rounded border zoom" alt="Simulación Programación de microcontroladores" data-cap="Programación de microcontroladores · Prácticas 5, 14 y 15"></div></div></div>
+   <div class="tab-pane fade" id="prog-e"><h3 class="fs-6">Interpretación y análisis</h3><p>Las interrupciones permiten responder a eventos sin sondear continuamente; el video 4 explica por qué dos interrupciones seguidas cuestan menos con tail-chaining.</p><h3 class="fs-6">Mejora propuesta</h3><p>Comentar el código y probar por partes antes de integrar todo.</p><h3 class="fs-6">Aplicaciones</h3><p>Cualquier sistema embebido: electrodomésticos, automóviles, instrumentación.</p></div>
+  </div></div>
+  <div class="modal-footer"><div class="me-auto d-flex flex-wrap gap-2"><a class="btn btn-outline-primary btn-sm" href="Practica%205.pdf" target="_blank" rel="noopener">PDF práctica 5</a><a class="btn btn-outline-primary btn-sm" href="Practica%2014.pdf" target="_blank" rel="noopener">PDF práctica 14</a><a class="btn btn-outline-primary btn-sm" href="Practica%2015.pdf" target="_blank" rel="noopener">PDF práctica 15</a></div><button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button></div>
+ </div></div></div>
+<div class="modal fade" id="m-hm" tabindex="-1" aria-labelledby="t-hm" aria-hidden="true">
+ <div class="modal-dialog modal-xl modal-dialog-scrollable"><div class="modal-content">
+  <div class="modal-header"><h2 class="modal-title fs-4" id="t-hm">Interfaz hombre-máquina (HMI) <small class="text-body-secondary fs-6">· Hombre-máquina · Prácticas 4 a 8 y 15</small></h2><button class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+  <div class="modal-body"><ul class="nav nav-tabs mb-3" role="tablist"><li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#hm-a" type="button">Concepto</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#hm-b" type="button">Ejemplos en las prácticas</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#hm-d" type="button">Simulación</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#hm-e" type="button">Análisis</button></li></ul><div class="tab-content">
+   <div class="tab-pane fade show active" id="hm-a"><p>Medio por el cual una persona da órdenes a un sistema (entradas) y recibe información de él (salidas).</p><h3 class="fs-6">Características principales</h3><ul><li>Entradas: pulsador, potenciómetro, DIP switch</li><li>Salidas: LED, display de 7 segmentos, LCD 16×2, buzzer</li><li>La información debe ser clara y legible</li></ul></div>
+   <div class="tab-pane fade" id="hm-b"><h3 class="fs-6">Ejemplos en las prácticas</h3><ul><li>Práctica 4: DIP switch y display de 7 segmentos</li><li>Práctica 5: pulsador y LED</li><li>Prácticas 6 a 8: potenciómetro y sensores mostrados en LCD 16×2</li><li>Práctica 15: botón peatonal y semáforo de LEDs</li></ul></div>
+   <div class="tab-pane fade" id="hm-d"><div class="row g-3 mb-3"><div class="col-6 col-md-4"><img src="img/sim-13.jpg" class="img-fluid rounded border zoom" alt="Simulación Interfaz hombre-máquina (HMI)" data-cap="Interfaz hombre-máquina (HMI) · Prácticas 4 a 8 y 15"></div><div class="col-6 col-md-4"><img src="img/sim-15.jpg" class="img-fluid rounded border zoom" alt="Simulación Interfaz hombre-máquina (HMI)" data-cap="Interfaz hombre-máquina (HMI) · Prácticas 4 a 8 y 15"></div><div class="col-6 col-md-4"><img src="img/sim-17.jpg" class="img-fluid rounded border zoom" alt="Simulación Interfaz hombre-máquina (HMI)" data-cap="Interfaz hombre-máquina (HMI) · Prácticas 4 a 8 y 15"></div><div class="col-6 col-md-4"><img src="img/sim-35.jpg" class="img-fluid rounded border zoom" alt="Simulación Interfaz hombre-máquina (HMI)" data-cap="Interfaz hombre-máquina (HMI) · Prácticas 4 a 8 y 15"></div></div></div>
+   <div class="tab-pane fade" id="hm-e"><h3 class="fs-6">Interpretación y análisis</h3><p>Una buena interfaz presenta los datos con unidades (%, °C) y confirma cada acción del usuario. Se relaciona con el video 5 y el audio 3.</p><h3 class="fs-6">Mejora propuesta</h3><p>Mostrar mensajes de error legibles, como «Error DHT11».</p><h3 class="fs-6">Aplicaciones</h3><p>Paneles HMI industriales, electrodomésticos, cajeros y tableros de control.</p></div>
+  </div></div>
+  <div class="modal-footer"><div class="me-auto d-flex flex-wrap gap-2"><a class="btn btn-outline-primary btn-sm" href="Practica%204.pdf" target="_blank" rel="noopener">PDF práctica 4</a><a class="btn btn-outline-primary btn-sm" href="Practica%205.pdf" target="_blank" rel="noopener">PDF práctica 5</a><a class="btn btn-outline-primary btn-sm" href="Practica%206.pdf" target="_blank" rel="noopener">PDF práctica 6</a><a class="btn btn-outline-primary btn-sm" href="Practica%2015.pdf" target="_blank" rel="noopener">PDF práctica 15</a></div><button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button></div>
+ </div></div></div>
+<div class="modal fade" id="m-mm" tabindex="-1" aria-labelledby="t-mm" aria-hidden="true">
+ <div class="modal-dialog modal-xl modal-dialog-scrollable"><div class="modal-content">
+  <div class="modal-header"><h2 class="modal-title fs-4" id="t-mm">Interfaz máquina-máquina (M2M) <small class="text-body-secondary fs-6">· Máquina-máquina · Prácticas 2, 3, 8, 11 y 12</small></h2><button class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+  <div class="modal-body"><ul class="nav nav-tabs mb-3" role="tablist"><li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#mm-a" type="button">Concepto</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#mm-b" type="button">Ejemplos en las prácticas</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#mm-d" type="button">Simulación</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#mm-e" type="button">Análisis</button></li></ul><div class="tab-content">
+   <div class="tab-pane fade show active" id="mm-a"><p>Intercambio de señales o datos entre dispositivos sin intervención de una persona.</p><h3 class="fs-6">Características principales</h3><ul><li>Señales analógicas y digitales de sensor a microcontrolador</li><li>Protocolos sencillos: un hilo (DHT11), Trig/Echo (HC-SR04), PWM y puerto serie</li><li>Interfaz de potencia mediante relé</li></ul></div>
+   <div class="tab-pane fade" id="mm-b"><h3 class="fs-6">Ejemplos en las prácticas</h3><ul><li>Práctica 8: el DHT11 envía temperatura y humedad por un solo hilo</li><li>Práctica 11: Arduino envía el pulso Trig y mide el Echo del HC-SR04</li><li>Práctica 12: PWM hacia el servomotor y datos al Monitor en serie</li><li>Prácticas 2 y 3: señal de control, relé y carga</li></ul></div>
+   <div class="tab-pane fade" id="mm-d"><div class="row g-3 mb-3"><div class="col-6 col-md-4"><img src="img/sim-16.jpg" class="img-fluid rounded border zoom" alt="Simulación Interfaz máquina-máquina (M2M)" data-cap="Interfaz máquina-máquina (M2M) · Prácticas 2, 3, 8, 11 y 12"></div><div class="col-6 col-md-4"><img src="img/sim-22.jpg" class="img-fluid rounded border zoom" alt="Simulación Interfaz máquina-máquina (M2M)" data-cap="Interfaz máquina-máquina (M2M) · Prácticas 2, 3, 8, 11 y 12"></div><div class="col-6 col-md-4"><img src="img/sim-26.jpg" class="img-fluid rounded border zoom" alt="Simulación Interfaz máquina-máquina (M2M)" data-cap="Interfaz máquina-máquina (M2M) · Prácticas 2, 3, 8, 11 y 12"></div></div></div>
+   <div class="tab-pane fade" id="mm-e"><h3 class="fs-6">Interpretación y análisis</h3><p>En automatización el flujo es sensor → controlador (PLC o microcontrolador) → actuador (audio 2); los PLC usan temporizadores TON y TOF (video 3).</p><h3 class="fs-6">Mejora propuesta</h3><p>Enviar los datos por comunicación serial a una PC o a una página web.</p><h3 class="fs-6">Aplicaciones</h3><p>Automatización industrial, IoT, domótica y agricultura de precisión.</p></div>
+  </div></div>
+  <div class="modal-footer"><div class="me-auto d-flex flex-wrap gap-2"><a class="btn btn-outline-primary btn-sm" href="Practica%208.pdf" target="_blank" rel="noopener">PDF práctica 8</a><a class="btn btn-outline-primary btn-sm" href="Practica%2011.pdf" target="_blank" rel="noopener">PDF práctica 11</a><a class="btn btn-outline-primary btn-sm" href="Practica%2012.pdf" target="_blank" rel="noopener">PDF práctica 12</a></div><button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button></div>
+ </div></div></div><div class="modal fade" id="m-img" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-xl modal-dialog-centered"><div class="modal-content"><div class="modal-header"><p class="modal-title" id="img-cap"></p><button class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div><div class="modal-body text-center"><img id="img-big" class="img-fluid" alt=""></div></div></div></div><div class="modal fade" id="m-video" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h2 class="modal-title fs-5" id="video-titulo"></h2><button class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div><div class="modal-body" id="video-cuerpo"></div></div></div></div>
+<script src="vendor/bootstrap.bundle.min.js"></script><script src="js/app.js"></script>
+</body></html>
